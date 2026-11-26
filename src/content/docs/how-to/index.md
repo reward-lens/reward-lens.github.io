@@ -2,9 +2,9 @@
 title: How-to guides
 description: You know the job and you want the exact calls. Each recipe is one page, one task, and code you can paste. The runnable ones use the tiny CPU signal, so they
 section: how-to
-order: 6
+order: 12
 source: docs/content/how-to/index.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

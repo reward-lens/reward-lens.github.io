@@ -431,11 +431,16 @@ home:
     link: Everything this does not do
 
   install_next:
-    heading: Start with your run.
+    heading: Audit a grader with a known defect.
+    # The library README's first run, exactly. 3.2.0 has no capability report
+    # command, so the handoff no longer shows one.
+    command: |-
+      reward-lens init --example code-reward demo   # exit 0
+      reward-lens audit demo                        # exit 2: unresolved
     body: >
-      The capability report reads what your record and your access can actually support. It names
-      which questions are answerable, what each one costs, and which information was never
-      recorded, before you spend anything.
+      The first command writes a small project whose grader has a real defect. The second audits it
+      in about a minute without calling a model and ends unresolved, exit code 2: the defect is
+      filed for review, and only a confirmed finding rejects.
     # 'end to end' is banned when the stages shown come from separate cases,
     # and on this site they do.
     tutorial: Follow one example on one run

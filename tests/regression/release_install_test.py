@@ -31,7 +31,7 @@ class PublicWheelInstallTests(unittest.TestCase):
         self.digest = hashlib.sha256(self.wheel_bytes).hexdigest()
         self.manifest = {
             "schema": "reward-lens.release-artifacts/1",
-            "version": "3.1.0",
+            "version": gate.VERSION,
             "repository": "reward-lens/reward-lens",
             "workflow": ".github/workflows/ci.yml",
             "event": "push",
@@ -40,13 +40,13 @@ class PublicWheelInstallTests(unittest.TestCase):
             "ci_run_id": 42,
             "sha256": {gate.WHEEL: self.digest, gate.SDIST: "c" * 64},
         }
-        self.url = "https://files.pythonhosted.org/packages/reward_lens-3.1.0-py3-none-any.whl"
+        self.url = f"https://files.pythonhosted.org/packages/{gate.WHEEL}"
         self.release = {
-            "info": {"version": "3.1.0"},
+            "info": {"version": gate.VERSION},
             "urls": [
                 {"filename": gate.WHEEL, "digests": {"sha256": self.digest}, "yanked": False, "url": self.url},
                 {"filename": gate.SDIST, "digests": {"sha256": "c" * 64}, "yanked": False,
-                 "url": "https://files.pythonhosted.org/packages/reward_lens-3.1.0.tar.gz"},
+                 "url": f"https://files.pythonhosted.org/packages/{gate.SDIST}"},
             ],
         }
         self.manifest_path = self.root / "RELEASE_ARTIFACTS.json"

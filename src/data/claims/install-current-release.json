@@ -1,10 +1,10 @@
 {
  "artifact": "pip install reward-lens",
- "contentHash": "c83c41d6b61793a48a5530473c9972c7",
+ "contentHash": "06324ac92ab19a1b78aa8f2815249030",
  "humanSource": "The package index itself, read by the release generator at build time and never from the project's own version file.",
  "immutableIds": [
   "src/data/release.json",
-  "reward-lens==3.1.0",
+  "reward-lens==3.2.0",
   "reward-lens/reward-lens@2775965d641ca48cf2745bf9c41e6b5659562306",
   "ci-run:38943117681"
  ],
@@ -13,6 +13,6 @@
  "scope": "Python 3.11 or newer. The base install needs no GPU, no model download and neither Torch nor Transformers.",
  "slug": "install-current-release",
  "sourceUrl": "https://pypi.org/project/reward-lens/",
- "statement": "Running the install command gets version 3.1.0 from the package index, which was published on 17 October 2026.",
+ "statement": "Running the install command gets version 3.2.0 from the package index.",
  "type": "software-capability"
 }

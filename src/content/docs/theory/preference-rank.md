@@ -2,9 +2,9 @@
 title: When preference is not rank-one
 description: What if preference has no consistent ranking to find? A scalar reward head assumes it does. It compresses every comparison onto one axis, which forces
 section: theory
-order: 99
+order: 105
 source: docs/content/theory/preference-rank.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

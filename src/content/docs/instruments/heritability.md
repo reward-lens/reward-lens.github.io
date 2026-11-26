@@ -2,9 +2,9 @@
 title: Feature heritability
 description: Your susceptibility index says the reward favours short answers. Can a gradient step actually make the policy shorter?
 section: instruments
-order: 47
+order: 53
 source: docs/content/instruments/heritability.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 
@@ -72,6 +72,6 @@ A usable $h^2$ at rung 2 needs a policy with more rollouts than the Fisher needs
 
 Neither is a defect in the instrument, and the instrument says so by refusing with those two sentences attached rather than by returning a number.
 
-The two refusals you can be handed here are [`ACCESS_INSUFFICIENT`](/docs/refusals/#access-insufficient) on a subject with no policy to differentiate, and [`ENVELOPE_VIOLATED`](/docs/refusals/#envelope-violated) on a record whose response is not driven by the selection term. The envelope is a single condition, `LINEAR_RESPONSE`, measured by the fraction of the observed motion the selection term explains, and the instrument sets no threshold of its own: every line of the derivation above is a first-order expansion, so when that fraction is near zero every rung of this instrument is reading noise.
+The curated public documentation does not include the internal refusals reference. The two refusals this instrument may return are `ACCESS_INSUFFICIENT` on a subject with no policy to differentiate, and `ENVELOPE_VIOLATED` on a record whose response is not driven by the selection term. The envelope is a single condition, `LINEAR_RESPONSE`, measured by the fraction of the observed motion the selection term explains, and the instrument sets no threshold of its own: every line of the derivation above is a first-order expansion, so when that fraction is near zero every rung of this instrument is reading noise.
 
 The module computes no `G` of its own. `G` arrives as an argument in a named basis, and `measure/indices/` stays free of torch by contract; the computation lives in [the cost book](/docs/instruments/cost-book/). Everything on this page is asserted in `tests/acceptance/test_w5_3_selection.py` and `tests/test_measure_heritability.py`.

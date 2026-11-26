@@ -2,9 +2,9 @@
 title: The reward direction
 description: What is a reward model actually computing when it hands back a score? Strip away the language model underneath and the answer is one line of linear algebra.
 section: concepts
-order: 75
+order: 81
 source: docs/content/concepts/reward-direction.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 import ThemedFigure from "@components/ThemedFigure.astro";
@@ -51,7 +51,7 @@ readout.meta["bias"]                # the bias b
 
 The same call works on an 8B classifier reward model, on a generative judge, or on a process reward model, because they all satisfy one signal protocol. Only the readout changes. On Skywork, `readout.vector` is a vector of length 4096, one for the whole model.
 
-Projecting an activation onto that direction is a dot product, $w_r^{\top} h + b$. Hand it any hidden state and you get the reward that state would produce on its own. Every observational tool in the library is built from exactly this operation, applied to different activations: to each layer's residual stream (the [reward lens](/docs/instruments/lens-crystallization/)), to each component's output ([attribution](/docs/instruments/attribution/)), to each dictionary feature ([feature-reward alignment](/docs/instruments/feature-alignment/)), to an extracted concept direction ([concept dose-response](/docs/instruments/concept-dose-response/)).
+Projecting an activation onto that direction is a dot product, $w_r^{\top} h + b$. Hand it any hidden state and you get the reward that state would produce on its own. Every observational tool in the library is built from exactly this operation, applied to different activations: to each layer's residual stream (the [reward-lens](/docs/instruments/lens-crystallization/)), to each component's output ([attribution](/docs/instruments/attribution/)), to each dictionary feature ([feature-reward alignment](/docs/instruments/feature-alignment/)), to an extracted concept direction ([concept dose-response](/docs/instruments/concept-dose-response/)).
 
 <ThemedFigure light="/figures/docs/reward-projection-light.svg" dark="/figures/docs/reward-projection-dark.svg" alt="A residual-stream state projected onto the reward direction, with a level set of constant reward." />
 
@@ -60,6 +60,6 @@ Projecting an activation onto that direction is a dot product, $w_r^{\top} h + b
 
 ## The one caveat, stated early
 
-The clean single-vector picture holds exactly for a model with one scalar head. It is an approximation for multi-objective models. ArmoRM, for instance, has nineteen objective heads and a learned gate that mixes them per input, so its reward direction is a single summary of nineteen directions that are not all pointing the same way. The [multi-objective geometry](/docs/instruments/multi-objective-geometry/) tool exists precisely to measure how much that approximation costs, and the [honesty page](/docs/caveats/) says plainly where it breaks. For a single-head model like Skywork, $w_r$ is exactly one vector, and the picture is exact.
+The clean single-vector picture holds exactly for a model with one scalar head. It is an approximation for multi-objective models. ArmoRM, for instance, has nineteen objective heads and a learned gate that mixes them per input, so its reward direction is a single summary of nineteen directions that are not all pointing the same way. The [multi-objective geometry](/docs/instruments/multi-objective-geometry/) tool exists precisely to measure how much that approximation costs, and the [honesty page](/docs/caveats/#reading-research-layer-numbers) says plainly where it breaks. For a single-head model like Skywork, $w_r$ is exactly one vector, and the picture is exact.
 
 Next: the reason we always work with a *pair* of activations rather than one, and why the difference between them is the quantity that means something. → [Preference geometry](/docs/concepts/preference-geometry/)

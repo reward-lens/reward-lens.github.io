@@ -2,9 +2,9 @@
 title: Process reward models
 description: Which step did the reasoning go wrong at?
 section: models-and-signals
-order: 25
+order: 31
 source: docs/content/models-and-signals/process-rms.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

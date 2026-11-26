@@ -3,13 +3,9 @@
  * The end of the page: install it, ask it what your own run can support, and
  * three routes onward.
  *
- * TWO COMMANDS, AND THEY ARE NOT THE SAME KIND OF THING. The install command
- * is the site's, and it lives in copy.yaml. The capability report is the
- * library's, and it is read back out of generated data rather than typed here:
- * the library prints it inside its own refusal remedies, every one of which
- * ships in `src/data/grader-cards.json`. If the library renames the command
- * this follows it, and if it stops naming it the row disappears rather than
- * going stale.
+ * TWO COMMANDS. The install command and the library README's first run, both
+ * from copy.yaml. The first run used to be a capability report read back out
+ * of the 3.0 grader cards; 3.2.0 has no such command, so it is gone.
  *
  * The routes are three because there are three real destinations. The hosted
  * notebook has a label in copy.yaml and no URL anywhere in it, so it is not
@@ -18,7 +14,6 @@
 import InstallStrip from "@components/base/install-strip.astro";
 import CodeBlock from "@components/base/code-block.astro";
 import { copy, urls } from "../../../copy";
-import { capabilityCommand } from "../proof/proof-data";
 
 interface Props {
   headingLevel?: 2 | 3;
@@ -46,7 +41,7 @@ const headingId = `${id}-heading`;
 
 const home = copy.home as Record<string, any>;
 const next = home.install_next;
-const command = capabilityCommand();
+const command: string | undefined = next.command;
 
 const routes = [
   { label: next.tutorial, href: tutorialHref },

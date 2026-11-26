@@ -15,9 +15,9 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
-VERSION = "3.1.0"
-WHEEL = "reward_lens-3.1.0-py3-none-any.whl"
-SDIST = "reward_lens-3.1.0.tar.gz"
+VERSION = "3.2.0"
+WHEEL = f"reward_lens-{VERSION}-py3-none-any.whl"
+SDIST = f"reward_lens-{VERSION}.tar.gz"
 MANIFEST = Path(__file__).resolve().parents[2] / "release" / "RELEASE_ARTIFACTS.json"
 PYPI_RELEASE = f"https://pypi.org/pypi/reward-lens/{VERSION}/json"
 PYPI_INDEX = "https://pypi.org/simple"

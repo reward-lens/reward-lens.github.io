@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertReleaseCopy } from "./release-copy.mjs";
+import { RELEASE_URL, VERSION } from "../release-binding.mjs";
 
 const ROOT = join(fileURLToPath(new URL("../..", import.meta.url)));
 const release = JSON.parse(readFileSync(join(ROOT, "src/data/release.json"), "utf8"));
@@ -15,8 +16,8 @@ assertReleaseCopy({
   gettingStarted: built("docs/getting-started/index.html"),
 });
 for (const url of [
-  "https://pypi.org/project/reward-lens/3.1.0/",
-  "https://github.com/reward-lens/reward-lens/releases/tag/v3.1.0",
+  `https://pypi.org/pypi/reward-lens/${VERSION}/json`,
+  RELEASE_URL,
   "https://reward-lens.github.io/docs/getting-started/install/",
 ]) {
   const response = await fetch(url, { signal: AbortSignal.timeout(20_000), redirect: "follow" });

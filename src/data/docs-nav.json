@@ -14,6 +14,32 @@
     ]
   },
   {
+    "title": "Commands",
+    "href": "/docs/commands/",
+    "children": [
+      {
+        "title": "Audit a reward",
+        "href": "/docs/commands/audit/"
+      },
+      {
+        "title": "Trace a TRL GRPO run",
+        "href": "/docs/commands/trace/"
+      },
+      {
+        "title": "Compare two reward versions",
+        "href": "/docs/commands/compare/"
+      },
+      {
+        "title": "Issue and resolve a forecast",
+        "href": "/docs/commands/forecast/"
+      },
+      {
+        "title": "Improve a reward",
+        "href": "/docs/commands/improve/"
+      }
+    ]
+  },
+  {
     "title": "Tutorials",
     "href": "/docs/tutorials/",
     "children": [
@@ -344,7 +370,7 @@
     "href": "/docs/sciences/"
   },
   {
-    "title": "Interpreting results honestly",
+    "title": "Known limits",
     "href": "/docs/caveats/"
   },
   {
@@ -432,6 +458,18 @@
       {
         "title": "Artifacts and operate",
         "href": "/docs/api/artifacts-operate/"
+      },
+      {
+        "title": "Trace readers",
+        "href": "/docs/api/trace-readers/"
+      },
+      {
+        "title": "OpenEnv adapter",
+        "href": "/docs/api/openenv/"
+      },
+      {
+        "title": "Tracker exports",
+        "href": "/docs/api/trackers/"
       },
       {
         "title": "Legacy (1.0 API)",

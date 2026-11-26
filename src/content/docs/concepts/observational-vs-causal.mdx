@@ -2,9 +2,9 @@
 title: Observational versus causal
 description: Two tools, same model, same pair. One says the last MLP layers wrote the reward. The other says the early layers cause it. Which do you believe?
 section: concepts
-order: 79
+order: 85
 source: docs/content/concepts/observational-vs-causal.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 import ThemedFigure from "@components/ThemedFigure.astro";
@@ -17,7 +17,7 @@ The honest answer is that they measure different things, and the moment you forg
 
 ## The two questions
 
-An **observational** tool reads. It takes an activation, projects it onto the reward direction, and reports how far the model has leaned toward its verdict by that point. The [reward lens](/docs/instruments/lens-crystallization/) and [component attribution](/docs/instruments/attribution/) are observational. They are cheap, one or two forward passes, and they answer "where does the reward *appear*?"
+An **observational** tool reads. It takes an activation, projects it onto the reward direction, and reports how far the model has leaned toward its verdict by that point. The [reward-lens](/docs/instruments/lens-crystallization/) and [component attribution](/docs/instruments/attribution/) are observational. They are cheap, one or two forward passes, and they answer "where does the reward *appear*?"
 
 A **causal** tool intervenes. It changes an activation, runs the model forward from there, and measures how the reward moves. [Patching](/docs/instruments/patch-grid/) is causal. It is expensive, one forward pass per component, and it answers a different question: "which components, if you change them, *change the reward*?"
 
@@ -48,4 +48,4 @@ Read with the observational tools, confirm with the causal ones, and never quote
 
 That rule is easy to state and easy to forget under deadline, so the library stopped relying on you to remember it. In the first version both tools returned a bare number, and nothing stopped you from ranking components by the cheap one and calling them causal. Now every measurement comes back marked with how far it has earned your belief, and a tool earns a stronger claim only by being checked against a case where the answer is known. This anti-correlation is the exact case that motivated that machinery. An instrument you cannot check against a known answer is a rumor, and until you can plant that answer and score the tool against it, "attribution predicts causation" is a rumor you should not repeat.
 
-That is the door into the second half of the site. [A measurement you can trust](/docs/concepts/measurement-you-can-trust/) says what the receipt on every number means, and [calibration and organisms](/docs/discipline/calibration-and-organisms/) shows how a tool earns a stronger one. The full accounting of this and the other traps lives on the [honesty page](/docs/caveats/).
+That is the door into the second half of the site. [A measurement you can trust](/docs/concepts/measurement-you-can-trust/) says what the receipt on every number means, and [calibration and organisms](/docs/discipline/calibration-and-organisms/) shows how a tool earns a stronger one. The full accounting of this and the other traps lives on the [honesty page](/docs/caveats/#reading-research-layer-numbers).

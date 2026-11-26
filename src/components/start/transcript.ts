@@ -22,9 +22,6 @@
 /** `python -c "import reward_lens; print(reward_lens.__version__)"` */
 export const version = "3.0.0";
 
-/** `reward-lens capabilities --substrate NEURAL_GEN`, the first block of 291 lines. */
-export const capabilities = "ACCESS RESOLVED\n  TASK      NONE                         (no task refs in the record and no environment source\n                                         supplied)\n  GRADER    NONE                         (no grader endpoint supplied; --grader would add QUERY once\n                                         probed)\n  POLICY    NONE                         (no weights supplied; --policy would add FORWARD)\n  RECORD    NONE                         (no record supplied; --record points at a run directory)\n  SUBSTRATE NEURAL_GEN                   (declared by the caller)\n  PHASE     PRE_RUN                      (no record supplied, so nothing has been optimised that\n                                         this could be after)\n\nREGIME MEASURED\n  not measured. Every estimator with a non-empty envelope is reported below with\n  its envelope unchecked rather than satisfied; measure the regime to settle them.";
-
 /** The scoring program the rest of the page reads. Saved as grader.py. */
 export const graderSource = "def grade(answer: str, gold: str) -> float:\n    \"\"\"One point for an answer that matches the gold answer once trimmed.\"\"\"\n    if answer.strip() == gold.strip():\n        return 1.0\n    if answer.strip().lower() == gold.strip().lower():\n        return 0.5\n    return 0.0";
 

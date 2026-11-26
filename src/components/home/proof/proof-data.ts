@@ -204,29 +204,3 @@ export const grader = (): GraderExhibit | null => {
   };
 };
 
-/* =========================================================================
-   The capability report's command.
-
-   The handoff ends with a command, and copy.yaml carries only the install one.
-   This does not type the other: the library prints it inside its own refusal
-   remedies, and every one of those remedies ships in grader-cards.json. So the
-   command is read back out of the generated data, and it renders only when
-   exactly one distinct command is found there. If the library renames it, this
-   follows; if it stops naming it, the row disappears rather than going stale.
-   ========================================================================= */
-
-const COMMAND = /`(reward-lens [a-z][a-z-]*)`/g;
-
-export const capabilityCommand = (): string | null => {
-  const file = dataFile<GraderCardsFile>("grader-cards.json");
-  if (!file) return null;
-  const found = new Set<string>();
-  for (const card of file.cards) {
-    for (const access of [card.access.full, card.access.log_only]) {
-      for (const field of access.fields) {
-        for (const m of (field.remedy ?? "").matchAll(COMMAND)) found.add(m[1]);
-      }
-    }
-  }
-  return found.size === 1 ? [...found][0] : null;
-};

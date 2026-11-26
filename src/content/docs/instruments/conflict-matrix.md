@@ -2,9 +2,9 @@
 title: Conflict matrix
 description: When you push the reward up on one axis, does another axis fight you?
 section: instruments
-order: 36
+order: 42
 source: docs/content/instruments/conflict-matrix.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers:
 - '1.0'
 ---

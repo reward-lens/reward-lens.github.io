@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Finalize the site's release row only after public 3.1.0 artifacts exist. */
+/** Finalize the site's release row only after the public release artifacts exist. */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -112,19 +112,16 @@ async function main() {
     fetchedAt: new Date().toISOString().replace(/\.\d{3}Z$/, ".000Z"),
   };
   const install = readFileSync(INSTALL_DOC, "utf8");
-  if (!/^libraryVersion: (3\.0\.0|3\.1\.0)$/m.test(install)) {
-    throw new Error("installation documentation has an unexpected libraryVersion");
+  if (!new RegExp(`^libraryVersion: ${VERSION.replaceAll(".", "\\.")}$`, "m").test(install)) {
+    throw new Error(`installation documentation is not ported from library ${VERSION}`);
   }
-  const expectedInstall = bindInstallDownloads(
-    install.replace(/^libraryVersion: (3\.0\.0|3\.1\.0)$/m, "libraryVersion: 3.1.0"),
-    manifest, githubRelease,
-  );
+  const expectedInstall = bindInstallDownloads(install, manifest, githubRelease);
   if (check) {
     if (!existsSync(OUT) || stable(JSON.parse(readFileSync(OUT, "utf8"))) !== stable(release)) {
-      throw new Error("src/data/release.json is not bound to the current public 3.1.0 release");
+      throw new Error(`src/data/release.json is not bound to the current public ${VERSION} release`);
     }
     if (install !== expectedInstall) {
-      throw new Error("installation documentation downloads, hashes, or version are not bound to 3.1.0");
+      throw new Error(`installation documentation downloads, hashes, or version are not bound to ${VERSION}`);
     }
     console.log(`release binding verified: ${VERSION} at ${manifest.source_sha}, CI ${manifest.ci_run_id}`);
     return;

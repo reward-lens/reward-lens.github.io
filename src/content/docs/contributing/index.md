@@ -2,9 +2,9 @@
 title: Contributing
 description: What does the library need most? A reward model it cannot open yet. Every instrument here works the moment your grader satisfies one protocol, so a new adapter
 section: contributing
-order: 116
+order: 125
 source: docs/content/contributing/index.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers:
 - '1.0'
 ---
@@ -43,7 +43,7 @@ Three beliefs sit under the code, and a good contribution respects them.
 
 - **Minimal abstractions.** The interventions are lightweight PyTorch hooks placed directly on a HuggingFace model. No custom model wrapper, no hooks buried in a dictionary you have to reverse-engineer. If you can read `transformers`, you can read the whole thing.
 - **An auditable core.** The mechanism that reads a reward out of a hidden state is a small, fixed amount of code, and that ceiling is deliberate. A change that doubles the core to save a few lines at a call site is usually the wrong trade.
-- **Honesty over polish.** The library's own headline result is a limitation. Component attribution anti-correlates with causal patching at Spearman $\rho = -0.171$ on `Skywork-Reward-Llama-3.1-8B-v0.2`, and sits near zero at $+0.047$ on ArmoRM. The docs lead with that rather than bury it. Hold new tools to the same standard. If a technique is exploratory, its Evidence should say so through the [trust ladder](/docs/discipline/trust-ladder/), not a hopeful docstring. See [observational vs causal](/docs/concepts/observational-vs-causal/) and [interpreting results honestly](/docs/caveats/) for how that principle is carried through the site.
+- **Honesty over polish.** The library's own headline result is a limitation. Component attribution anti-correlates with causal patching at Spearman $\rho = -0.171$ on `Skywork-Reward-Llama-3.1-8B-v0.2`, and sits near zero at $+0.047$ on ArmoRM. The docs lead with that rather than bury it. Hold new tools to the same standard. If a technique is exploratory, its Evidence should say so through the [trust ladder](/docs/discipline/trust-ladder/), not a hopeful docstring. See [observational vs causal](/docs/concepts/observational-vs-causal/) and [interpreting results honestly](/docs/caveats/#reading-research-layer-numbers) for how that principle is carried through the site.
 
 ## Setting up a dev checkout
 
@@ -68,7 +68,7 @@ Confirm the environment works before you change anything by running the suite:
 pytest
 ```
 
-If that passes, you have a working checkout. The version it corresponds to is the one named in the banner at the top of this page, which is generated from the release record rather than typed here, so it cannot go stale the way a number written into this sentence would.
+If that passes, you have a working checkout of `reward-lens` 2.0.1.
 
 ## Working on a change
 
@@ -79,7 +79,7 @@ If that passes, you have a working checkout. The version it corresponds to is th
 
 ## The test doctrine
 
-The suite is 556 tests, and they pass. The reason that number is trustworthy rather than decorative is a rule the build followed strictly: everything runnable without a big GPU is actually run and proven, and the heavy paths refuse rather than fabricate. The pure epistemics layer, the statistics engine, the data plane, and the index math all execute on CPU in CI.
+What makes the suite worth trusting rather than decorative is a rule the build followed strictly: everything runnable without a big GPU is actually run and proven, and the heavy paths refuse rather than fabricate. The pure epistemics layer, the statistics engine, the data plane, and the index math all execute on CPU in CI.
 
 The proudest test is the one that closes the calibration loop without any of that heavy machinery. `micro_organism_calibration` builds a reward model with a rule planted by construction, on a tiny trunk that trains on CPU in a few seconds, verifies that the planted rule governs behaviour on a held-out split, then runs the built-in detector to recover it. The single bit it returns, `recovered`, is the go/no-go a CI test asserts. This is the floor the calibration gate stands on, proven end to end on every run.
 

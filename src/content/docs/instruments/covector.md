@@ -2,9 +2,9 @@
 title: The reward covector
 description: In which direction in the residual stream would a nudge raise the expected reward, and how many such directions are there?
 section: instruments
-order: 48
+order: 54
 source: docs/content/instruments/covector.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

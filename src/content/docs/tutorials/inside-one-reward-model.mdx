@@ -2,9 +2,9 @@
 title: Inside one reward model
 description: Where does a reward model keep its opinion, and can you trust the tool that shows you? Pick one preference pair and never let go of it. A student asks why the
 section: tutorials
-order: 4
+order: 10
 source: docs/content/tutorials/inside-one-reward-model.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers:
 - '2.0'
 ---
@@ -125,7 +125,7 @@ They do not. Averaged over twelve objective dimensions on Skywork-v0.2, the Spea
 **What explains the score is not what causes it.** Each point is one component. Horizontal is its attribution, the reward it appears to carry; vertical is its patch effect, the reward it actually moves. The cloud hugs both axes and avoids the diagonal: a component matters to one method or the other, almost never both.
 
 
-This is not a bug and it is not a reason to distrust either instrument. It is the reason the library labels every instrument observational or causal and refuses to let a reading masquerade as a cause. The result is not universal, which is the honest part: on ArmoRM the same correlation is $+0.047$, near zero and slightly positive. A number that flips sign between models is exactly the kind of number you must not ship on one model and assume on the next. The full argument is the [observational-vs-causal concept](/docs/concepts/observational-vs-causal/), and the honest limits, off-distribution patching included, are in [interpreting results honestly](/docs/caveats/).
+This is not a bug and it is not a reason to distrust either instrument. It is the reason the library labels every instrument observational or causal and refuses to let a reading masquerade as a cause. The result is not universal, which is the honest part: on ArmoRM the same correlation is $+0.047$, near zero and slightly positive. A number that flips sign between models is exactly the kind of number you must not ship on one model and assume on the next. The full argument is the [observational-vs-causal concept](/docs/concepts/observational-vs-causal/), and the honest limits, off-distribution patching included, are in [interpreting results honestly](/docs/caveats/#reading-research-layer-numbers).
 
 ## Scan it for bias
 

@@ -682,7 +682,7 @@ def katex_postfix(lines, rel):
 
 
 # ---------------------------------------------------------------------------
-# The two sanctioned editorial additions (site brief section 12): a few
+# The sanctioned editorial additions (site brief section 12): a few
 # sentences each, in the existing voice, linking pages that now exist. They
 # live here so re-running the port preserves them.
 # ---------------------------------------------------------------------------
@@ -701,24 +701,45 @@ EDITORIAL = {
         " verifier question came back as an instrument-level refutation in"
         " [VERIF-PRM](/log/cards/verif-prm/).",
     ],
-    "caveats.md": [
-        "",
-        "## Two of these caveats now carry evidence",
-        "",
-        "The attribution-versus-patching caveat has teeth: on a planted-truth"
-        " organism the two instruments disagreed about ground truth and the"
-        " card fired its kill criterion ([ADJ-AVP](/log/cards/adj-avp/)). The"
-        " toy-to-real transfer caveat does too: instrument calibration missed"
-        " its frozen equivalence bound moving from the CPU organism to a real"
-        " 0.6B trunk ([CAL-TRANSFER](/log/cards/cal-transfer/)).",
-    ],
 }
+# caveats.md carried a second addition until the 3.2.0 port. The library's
+# 3.2.0 caveats page is its known-limits page and no longer has the toy-to-real
+# transfer caveat that addition named, so the site adds nothing to it.
 
 
 def editorial_postfix(lines, rel):
     if rel in EDITORIAL:
         return lines + EDITORIAL[rel]
     return lines
+
+
+# ---------------------------------------------------------------------------
+# The installation guide carries an empty release-download marker pair.
+# scripts/gen-release.mjs fills it with the verified download links and hashes
+# once the release is public, and refuses to run without it. It goes before the
+# page's first H2, so the filled section follows the install instructions. It
+# is added here, after the stray-brace guard, so re-running the port keeps it.
+# ---------------------------------------------------------------------------
+RELEASE_DOWNLOADS_PAGE = "getting-started/install.md"
+RELEASE_DOWNLOADS_MARKERS = [
+    "",
+    "{/* reward-lens-release-downloads:start */}",
+    "{/* reward-lens-release-downloads:end */}",
+    "",
+]
+
+
+def release_downloads_postfix(lines, rel, is_mdx):
+    if rel != RELEASE_DOWNLOADS_PAGE:
+        return lines
+    assert is_mdx, "the release-download markers are MDX comments, but %s ports as .md" % rel
+    in_code = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+        elif not in_code and line.startswith("## "):
+            return lines[:i] + RELEASE_DOWNLOADS_MARKERS + lines[i:]
+    raise AssertionError("%s has no H2 to place the release-download markers before" % rel)
 
 # ---------------------------------------------------------------------------
 # Main
@@ -765,6 +786,7 @@ def main():
         # would otherwise start a JSX expression.
         if is_mdx:
             body_lines = escape_stray_braces(body_lines, rel)
+        body_lines = release_downloads_postfix(body_lines, rel, is_mdx)
 
         markers = version_markers(lines, older)
         if markers:

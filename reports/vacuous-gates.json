@@ -8,8 +8,8 @@
     "at": "2026-08-10T18:38:35.923Z"
   },
   "7": {
-    "reason": "2 of 5 pages were not swept: they are under an exempt prefix (/log/, /specs/, /demos/) or match the D-40 evidence-record pattern, where D-05 and D-40 permit the identifiers. Per allowance: /log/=1, /specs/=0, /demos/=0, /^\\/evidence\\/[0-9a-f]{32}\\/$/=1.",
-    "at": "2026-08-10T20:16:37.785Z"
+    "reason": "56 of 214 pages were not swept: they are under an exempt prefix (/log/, /specs/, /demos/) or match the D-40 evidence-record pattern, where D-05 and D-40 permit the identifiers. Per allowance: /log/=29, /specs/=0, /demos/=0, /^\\/evidence\\/[0-9a-f]{32}\\/$/=27.",
+    "at": "2026-11-26T11:41:53.572Z"
   },
   "12": {
     "reason": "28 of 30 same-origin redirect destinations do not exist in dist/ yet. The redirect resolves and points at the right place; the page it points at is packet P6's (/log/**, /atlas/).",
@@ -53,6 +53,6 @@
   },
   "25": {
     "reason": "1 route(s) state a superseded version and were absorbed by the stale-version ratchet rather than failed: /docs/contributing/ (P5, which owns the ported documentation corpus, src/content/docs/contributing/index.md:71). The ratchet may shrink and must not grow.",
-    "at": "2026-08-10T19:55:57.001Z"
+    "at": "2026-11-26T11:41:54.252Z"
   }
 }

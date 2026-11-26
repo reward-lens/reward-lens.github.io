@@ -1,10 +1,10 @@
 /** Public release identity shared by the finalizer and the Pages gate. */
-export const VERSION = "3.1.0";
+export const VERSION = "3.2.0";
 export const REPOSITORY = "reward-lens/reward-lens";
 export const WORKFLOW = ".github/workflows/ci.yml";
 export const FILES = [
-  "reward_lens-3.1.0-py3-none-any.whl",
-  "reward_lens-3.1.0.tar.gz",
+  `reward_lens-${VERSION}-py3-none-any.whl`,
+  `reward_lens-${VERSION}.tar.gz`,
 ];
 export const CHECKSUMS = "SHA256SUMS";
 export const RELEASE_URL = `https://github.com/${REPOSITORY}/releases/tag/v${VERSION}`;
@@ -111,9 +111,9 @@ export function expectedChecksums(manifest) {
 
 export function renderReleaseDownloads(manifest, release) {
   const assets = verifyGithubRelease(release);
-  return `${DOWNLOAD_START}\n## Verified 3.1.0 downloads\n\n` +
+  return `${DOWNLOAD_START}\n## Verified ${VERSION} downloads\n\n` +
     `The [PyPI version](https://pypi.org/project/reward-lens/${VERSION}/) and ` +
-    `[official GitHub Release](${RELEASE_URL}) contain the qualified 3.1.0 artifacts.\n\n` +
+    `[official GitHub Release](${RELEASE_URL}) contain the qualified ${VERSION} artifacts.\n\n` +
     [...FILES].map((name) => `- [${name}](${assets[name]}): SHA-256 \`${manifest.sha256[name]}\``).join("\n") +
     `\n\n[Download SHA256SUMS](${assets[CHECKSUMS]}) to check both files.\n${DOWNLOAD_END}`;
 }
