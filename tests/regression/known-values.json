@@ -198,14 +198,15 @@
   },
   "port_docs": {
     "note": "The v3 corpus. Repointed by DECISIONS.md D-04: scripts/port_docs.py used to read reward-lens-clean/docs, the v2 library, so the site's documentation was pointed at a different repository rather than being a version behind. source_corpus is first so this reads as a repoint and not as six unexplained count changes. What moved and why: ported_pages 73 -> 84, because the v3 tree adds eleven pages and drops none; docs_nav_hrefs 89 -> 102, because the v3 mkdocs nav is larger and because the seventeen catalogue entries collapse to the one route this site already has for them, /atlas/; redirects 88 -> 117, because the map now also covers the eighteen pages the library generates in memory and never writes to disk, which the old MkDocs site served. All 88 old redirect keys survive; fourteen destinations move from /docs/reference/ to /docs/api/, which is the route copy.yaml's footer names.",
+    "library_versionNote": "The 3.2.0 port (site/3.2.0, 2026-11-26), from a library checkout at the release commit whose directory keeps the name reward-lens-assay, so source_corpus does not move. library_version 3.0.0 -> 3.2.0. ported_pages 84 -> 90 because the 3.2.0 tree adds six command pages (commands/ index, audit, compare, forecast, improve, trace) and drops none. redirects 117 -> 126: those six routes plus three generated reference pages (openenv, trace-readers, trackers). docs_nav_hrefs 102 -> 111 follows the larger 3.2.0 nav. pages_naming_an_older_version 9 -> 12 is the port heuristic over the 3.2.0 prose; the port log lists the twelve pages.",
     "source_corpus": "reward-lens-assay/docs",
-    "library_version": "3.0.0",
-    "ported_pages": 84,
+    "library_version": "3.2.0",
+    "ported_pages": 90,
     "generated_routes": 18,
-    "docs_nav_hrefs": 102,
-    "redirects": 117,
+    "docs_nav_hrefs": 111,
+    "redirects": 126,
     "pages_naming_an_older_versionNote": "Pages whose PROSE still names a release older than the tree's own. GROUND-TRUTH.md 5B.3 tabulates five files, DECISIONS.md D-04 and packets/P5-docs.md say seven; the measured count over the v3 corpus is nine. The rule is in port_docs.py:version_markers and it is a heuristic, which is why the port prints every page it marks on every run.",
-    "pages_naming_an_older_version": 9
+    "pages_naming_an_older_version": 12
   },
   "build_catalogue": {
     "note": "Read from the live reward_lens 3.0.0 registry through the assay venv, which is an editable install, so these track the library working tree rather than a release. `open_quantities` and `estimators` are environment-dependent in one direction only: a richer environment imports more estimator modules, so more quantities close. This environment skips reward_lens.sae for a missing optional extra.",

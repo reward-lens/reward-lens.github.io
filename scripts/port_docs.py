@@ -695,11 +695,14 @@ EDITORIAL = {
         " real models; the scored ledger is at [/log/](/log/), and"
         " the standing board with the open problems is at"
         " [/atlas/](/atlas/). S3's fluctuation-dissipation prediction has"
-        " its first real-model confirmation in"
-        " [CHI-DRIFT](/log/cards/chi-drift/). S6's intransitivity bound has its"
-        " first measurement in [TOPO-HODGE](/log/cards/topo-hodge/). S9's"
-        " verifier question came back as an instrument-level refutation in"
-        " [VERIF-PRM](/log/cards/verif-prm/).",
+        " its first real-model confirmation on"
+        " [a real preference bank](/log/cards/chi-drift/). S6's intransitivity"
+        " bound has no measurement yet: the card that claimed one is recorded as"
+        " confirmed and does not hold, because a later recount found no cyclic"
+        " triples at all and a single scalar score reproducing every recorded"
+        " comparison exactly ([the withdrawal](/log/cards/topo-hodge/)). S9's"
+        " verifier question came back as an instrument-level refutation on"
+        " [a real process reward model](/log/cards/verif-prm/).",
     ],
 }
 # caveats.md carried a second addition until the 3.2.0 port. The library's

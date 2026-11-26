@@ -188,7 +188,19 @@ export const grader = (): GraderExhibit | null => {
   const anyRefused = primary.access.log_only.fields.find(
     (f) => f.state === "refused" && f.remedy && f.reason,
   );
-  const refused = sameFieldRefused ?? anyRefused;
+  const found = sameFieldRefused ?? anyRefused;
+  /* The 3.0 cards point at `reward-lens capabilities`, a command 3.2.0 does
+     not ship. The homepage keeps the remedy and the lower-rung advice and
+     drops only that pointer, so it never sends a reader to a missing command. */
+  const refused = found?.remedy
+    ? {
+        ...found,
+        remedy: found.remedy.replace(
+          /: `reward-lens capabilities` prints which rungs your access reaches and what each costs\./,
+          ".",
+        ),
+      }
+    : found;
 
   const [fullState, logState] = file.meta.accessStates;
 
