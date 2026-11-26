@@ -717,6 +717,42 @@ def editorial_postfix(lines, rel):
 
 
 # ---------------------------------------------------------------------------
+# Site wording for library sentences the site does not publish as written.
+# The library keeps the internal fixture id "E19" in three pages because its
+# own claims baseline matches those sentences by their text (library commit
+# fdf0c31); the site's banned-identifier gate refuses internal ids. Each pair
+# must match exactly once, so a library rewording stops the port here.
+# ---------------------------------------------------------------------------
+SITE_WORDING = {
+    "how-to/compare-two-models.md": [
+        ("(fixture E19, measured from the committed weights)",
+         "(an archived fixture, measured from the committed weights)"),
+        ("The E19 result above is read from committed artifacts.",
+         "The archived result above is read from committed artifacts."),
+    ],
+    "theory/identifiability.md": [
+        ("(fixture E19, held as raw-only",
+         "(an archived fixture from that pair of fine-tunes, held as raw-only"),
+        ("That is E19's story reproduced in miniature",
+         "That is the archived result's story reproduced in miniature"),
+    ],
+    "discipline/gauge-and-frames.md": [
+        ("The E19 result that produced that",
+         "The archived result that produced that"),
+    ],
+}
+
+
+def site_wording(raw, rel):
+    for old, new in SITE_WORDING.get(rel, []):
+        if raw.count(old) != 1:
+            sys.exit("port_docs: site wording for %s expects %r once, found %d"
+                     % (rel, old, raw.count(old)))
+        raw = raw.replace(old, new)
+    return raw
+
+
+# ---------------------------------------------------------------------------
 # The installation guide carries an empty release-download marker pair.
 # scripts/gen-release.mjs fills it with the verified download links and hashes
 # once the release is public, and refuses to run without it. It goes before the
@@ -773,6 +809,7 @@ def main():
 
     for rel in ported:
         raw = open(os.path.join(CONTENT, rel), encoding="utf-8").read()
+        raw = site_wording(raw, rel)
         lines = raw.split("\n")
         # trailing newline handling: split on '\n' keeps a final '' if file ends with \n
         title, desc = extract_title_desc(lines)
