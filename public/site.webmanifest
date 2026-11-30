@@ -3,13 +3,25 @@
   "short_name": "reward-lens",
   "icons": [
     {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/favicon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#0C1017",
-  "background_color": "#0C1017",
+  "theme_color": "#080b0a",
+  "background_color": "#c9dcd9",
   "display": "standalone"
 }

@@ -76,6 +76,8 @@ const T = {
   ink: tokenHex("ink"),
   ink2: tokenHex("ink-2"),
   beam: tokenHex("beam"),
+  written: tokenHex("written"),
+  realized: tokenHex("realized"),
 };
 
 // Cross-check against the generated Manim module, which is the same tokens
@@ -125,16 +127,21 @@ const siteHost = new URL(copy.urls.site).host;
 
 // ---- the mark, drawn from tokens ------------------------------------------
 //
-// public/brand/mark-dark.svg still carries the v1 hexes (#E6E9F0, #E8A33D).
-// That file is not P2's, and this does not read it: the mark here is drawn from
-// the token palette so the card cannot inherit a stale colour.
-const MARK = `<svg width="64" height="64" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+// The header's mark (src/components/nav-shell.astro): the aperture bracket,
+// the origin, and the two rays, the objective as written and as realized.
+// Drawn here from the token palette so a card cannot inherit a stale colour.
+// The lockup keeps the header's proportions (24 px mark box, 12 px gap,
+// 15 px type), scaled by 32/15 so the name sets at 32 px. The standalone
+// files are in public/brand/, built by design/brand/build.py.
+const LOCKUP_K = 32 / 15;
+const MARK_PX = 24 * LOCKUP_K;
+const MARK = `<svg width="${MARK_PX}" height="${MARK_PX}" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <circle cx="16" cy="16" r="11" stroke="${T.ink}"/>
-    <path d="M6 18.5 L12.4 18.5" stroke="${T.ink}"/>
-    <path d="M19.6 18.5 L26 18.5" stroke="${T.ink}"/>
-    <path d="M12.4 18.5 L16 10.5 L19.6 18.5" stroke="${T.beam}"/>
+    <path d="M7 8.5 L4 8.5 L4 23.5 L7 23.5" stroke="${T.ink}"/>
+    <path d="M8.8 16 L27 10.5" stroke="${T.written}"/>
+    <path d="M8.8 16 L27 21.5" stroke="${T.realized}"/>
   </g>
+  <circle cx="8.8" cy="16" r="2.1" fill="${T.ink}"/>
 </svg>`;
 
 const esc = (s) =>
@@ -156,8 +163,8 @@ html,body{width:1200px;height:630px}
   display:flex;flex-direction:column;justify-content:space-between;
   padding:72px 80px;position:relative;overflow:hidden}
 .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:${T.beam}}
-.lockup{display:flex;align-items:center;gap:18px}
-.lockup .name{font-family:'Plex Mono';font-weight:500;font-size:32px;letter-spacing:-0.01em;color:${T.ink}}
+.lockup{display:flex;align-items:center;gap:${12 * LOCKUP_K}px}
+.lockup .name{font-family:'Plex Mono';font-weight:500;font-size:32px;line-height:1;letter-spacing:-0.004em;color:${T.ink}}
 .body{display:flex;flex-direction:column;gap:22px;max-width:1040px}
 .title{font-family:'Plex Sans';font-weight:600;color:${T.ink};line-height:1.1;letter-spacing:-0.022em}
 .sub{font-family:'Plex Mono';font-weight:400;font-size:24px;display:flex;align-items:center;gap:14px;color:${T.ink2}}
