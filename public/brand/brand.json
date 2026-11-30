@@ -1,0 +1,42 @@
+{
+  "palette": {
+    "light": {
+      "ink": "#1a201d",
+      "ink2": "#4f5854",
+      "written": "#006c98",
+      "realized": "#bf3d27"
+    },
+    "dark": {
+      "ink": "#e2e7e5",
+      "ink2": "#a3a9a7",
+      "written": "#7cc1e9",
+      "realized": "#ed7761"
+    },
+    "sage": "#c9dcd9",
+    "ground_dark": "#080b0a"
+  },
+  "geometry": {
+    "box": 32,
+    "stroke": 2.4,
+    "aperture": "M7 8.5 L4 8.5 L4 23.5 L7 23.5",
+    "origin": [
+      8.8,
+      16.0
+    ],
+    "origin_r": 2.1,
+    "written_end": [
+      27.0,
+      10.5
+    ],
+    "realized_end": [
+      27.0,
+      21.5
+    ]
+  },
+  "wordmark": {
+    "face": "IBM Plex Mono Medium",
+    "size_px": 15.0,
+    "gap_px": 12.0,
+    "mark_box_px": 24.0
+  }
+}
