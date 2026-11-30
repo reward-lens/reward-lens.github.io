@@ -2,9 +2,9 @@
 title: Prompt SNR
 description: On this axis, is the reward signal actually louder than its own noise?
 section: instruments
-order: 35
+order: 41
 source: docs/content/instruments/prompt-snr.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

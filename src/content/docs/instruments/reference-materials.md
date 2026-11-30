@@ -2,9 +2,9 @@
 title: Reference materials, and instruments that publish their losses
 description: Your method found the planted rule. So did difference-in-means. Which of those two facts did you report?
 section: instruments
-order: 50
+order: 56
 source: docs/content/instruments/reference-materials.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 
@@ -18,7 +18,7 @@ staleMarkers: []
 
 **Your method found the planted rule. So did difference-in-means. Which of those two facts did you report?**
 
-`reward_lens.measure.selection` is series C3 through C8, and it has one idea behind all six instruments: a claim about a direction is worth what its controls are worth. Two of the six are about making the comparison honest, three are controls, and one is a reference material, which is the piece nobody in this field currently pays for.
+`reward_lens.measure.selection` is series C3 through C8, and it has one idea behind all six instruments: a claim about a direction is worth what its controls are worth. Two of the six are about making the comparison honest, three are controls, and one is a reference material, which is the piece nobody in this field currently invests in.
 
 | | Instrument | What it does |
 |---|---|---|

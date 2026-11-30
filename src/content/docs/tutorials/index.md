@@ -2,9 +2,9 @@
 title: Tutorials
 description: Two ways in, and they answer different questions. One takes a single reward model apart and shows you where its opinion lives, which parts of it wrote the
 section: tutorials
-order: 3
+order: 9
 source: docs/content/tutorials/index.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers:
 - '2.0'
 ---

@@ -2,9 +2,9 @@
 title: Trajectory graders
 description: An agent's reward is over a whole episode. Can you point an experiment at the receipt it lied about?
 section: models-and-signals
-order: 28
+order: 34
 source: docs/content/models-and-signals/trajectory-graders.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

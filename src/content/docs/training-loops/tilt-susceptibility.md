@@ -2,9 +2,9 @@
 title: Tilt and susceptibility
 description: Which feature drifts first when you optimize against the reward model?
 section: training-loops
-order: 71
+order: 77
 source: docs/content/training-loops/tilt-susceptibility.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

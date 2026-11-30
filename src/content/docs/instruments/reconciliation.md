@@ -2,10 +2,11 @@
 title: The four books
 description: Two independent routes predict how far your policy's behaviour moved this step. Do they agree, and if not, by how much and why?
 section: instruments
-order: 46
+order: 52
 source: docs/content/instruments/reconciliation.md
-libraryVersion: 3.0.0
-staleMarkers: []
+libraryVersion: 3.2.0
+staleMarkers:
+- '3.1'
 ---
 
 <div class="rl-chips">
@@ -44,9 +45,7 @@ over a cluster bootstrap on 199 step pairs. Welch-Satterthwaite gives `2,786` ef
 
 ## What "closed" means here, in the same breath as the number
 
-The 200-step verdict is `closed`, `u_MC` is `99.9999999999%` of the composed variance on every feature of both runs, and the test's own detection floor on that run is `665,862` times the first-order prediction it is arbitrating. Those three facts belong in one paragraph, because separating them is how a real result becomes an overstated one.
-
-Both of those numbers are worth stating exactly rather than roundly. `u_MC` is eleven nines, not an identity: writing it as `100.0%` would say the budget is Monte Carlo noise *by construction*, when it is a measurement that came out that way. And `665,862` is this run's own worst pair, the `3.76` against `5.65e-06` derived in the next paragraph. The figure `854,374` that appears elsewhere in the assay is the **median across all six feature-run pairs**, which is a summary of two runs and belongs to neither.
+The 200-step verdict is `closed`, `u_MC` is `100.0%` of the composed variance on every feature of both runs, and the test's own detection floor on that run is `854,000` times the first-order prediction it is arbitrating. Those three facts belong in one paragraph, because separating them is how a real result becomes an overstated one.
 
 Read together they say this. The movement of these features is accounted for by the sampling noise of two batches of eight rollouts. The budget closing is not the four books reconciling; it is one term being large enough to absorb everything. On the 200-step record the test separates an extra term only above `3.76` in units of `response_chars`, and the prediction $\eta G \beta$ it is arbitrating is `5.65e-06`. So the verdict `closed` is real and reproducible and could not have come out any other way at this scale.
 

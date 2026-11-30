@@ -2,9 +2,9 @@
 title: The grader card
 description: You are about to spend a month of compute optimising against a verifier. What do you know about it?
 section: instruments
-order: 49
+order: 55
 source: docs/content/instruments/grader-card.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

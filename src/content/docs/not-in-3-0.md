@@ -2,10 +2,11 @@
 title: What 3.0 does not do
 description: A library that only advertises what it has is hard to plan against. This page names the gaps by their module paths, so that if you go looking for something and
 section: root
-order: 93
+order: 99
 source: docs/content/not-in-3-0.md
-libraryVersion: 3.0.0
-staleMarkers: []
+libraryVersion: 3.2.0
+staleMarkers:
+- '3.0'
 ---
 
 # What 3.0 does not do
@@ -25,7 +26,7 @@ This is the one that will cost you time, so it is first.
 | `tap/adapters/trl.py` | ships. Exercised against a real `GRPOTrainer` run |
 | `tap/adapters/verifiers.py` | ships. Converts published `vf-eval` output |
 
-The other ten are named in the architecture and were never scheduled: `verl`, `openrlhf`, `skyrl`, `slime`, `areal`, `nemo`, `primerl`, `roll`, `tinker` and `generic`.
+The other ten are named in the architecture and were never scheduled: `verl`, `openrlhf`, `skyrl`, `slime`, `areal`, `nemo`, `primerl`, `roll`, `tinker` and `generic`. `reward-lens trace` does read veRL rollout dumps, through its own reader rather than a tap adapter: see [trace readers](/docs/api/trace-readers/).
 
 **You are not stuck if your framework is not on that list.** The tap is a wrapper around a grader callable and the record schema is public, so an adapter is a mapping exercise rather than an integration. [Write an adapter](/docs/how-to/write-an-adapter/) is the walkthrough, and `tap/adapters/trl.py` is the worked reference: it is the file to copy.
 
@@ -57,6 +58,6 @@ The honest way to read this: for the compute-gated series, this release is a mea
 
 ## What this page is not
 
-It is not the list of open research targets. That one is [generated from the registry](/atlas/) and is longer: a quantity with a name, a unit and no estimator is a research problem rather than a missing feature, and the docs build fails if a new one turns up unrecorded.
+It is not the list of open research targets. That one is listed in an internal registry that is not included in this public export and is longer: a quantity with a name, a unit and no estimator is a research problem rather than a missing feature, and the docs build fails if a new one turns up unrecorded.
 
-It is also not the caveats page. [Interpreting results honestly](/docs/caveats/) is about how to read numbers this library *does* produce.
+It is also not the caveats page. [Interpreting results honestly](/docs/caveats/#reading-research-layer-numbers) is about how to read numbers this library *does* produce.

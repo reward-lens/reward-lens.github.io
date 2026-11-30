@@ -2,9 +2,9 @@
 title: Identifiability and gauge
 description: How much of a reward model is actually pinned down by its training? Less than the numbers suggest. The reward is identified only up to a family of
 section: theory
-order: 98
+order: 104
 source: docs/content/theory/identifiability.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 import ThemedFigure from "@components/ThemedFigure.astro";
@@ -51,7 +51,7 @@ print(round(ev.value.raw_cos, 4), round(ev.value.canonical_cos, 4))  # 0.0499 1.
 print(str(ev.gauge))                                                 # covariant
 ```
 
-The two directions look nearly orthogonal in raw coordinates, cosine $0.05$, and identical once the gauge is fixed, canonical cosine $1.0$, because the whole raw difference lived in the direction the distribution never moves along. That is the two-fine-tunes result reproduced in miniature, and the same operation on the real Skywork pair with a shared frame is what turns a raw $0.005$ into an honest measurement of how aligned the two versions actually are.
+The two directions look nearly orthogonal in raw coordinates, cosine $0.05$, and identical once the gauge is fixed, canonical cosine $1.0$, because the whole raw difference lived in the direction the distribution never moves along. That is the archived result's story reproduced in miniature, and the same operation on the real Skywork pair with a shared frame is what turns a raw $0.005$ into an honest measurement of how aligned the two versions actually are.
 
 ## Why the library raises
 

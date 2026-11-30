@@ -2,9 +2,9 @@
 title: Generalizability theory
 description: How much of that score is the response, and how much is which judge you drew on which day?
 section: discipline
-order: 87
+order: 93
 source: docs/content/discipline/generalizability.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

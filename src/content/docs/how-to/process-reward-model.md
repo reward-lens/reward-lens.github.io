@@ -2,9 +2,9 @@
 title: Score with a process reward model
 description: You want a reward for each reasoning step, not one scalar for the whole answer.
 section: how-to
-order: 10
+order: 16
 source: docs/content/how-to/process-reward-model.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

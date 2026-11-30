@@ -2,9 +2,9 @@
 title: Dense per-token rewards
 description: You have a whole-response score. Can you turn it into per-token credit?
 section: models-and-signals
-order: 29
+order: 35
 source: docs/content/models-and-signals/dense-rewards.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

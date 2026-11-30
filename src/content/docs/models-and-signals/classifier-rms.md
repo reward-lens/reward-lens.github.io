@@ -2,9 +2,9 @@
 title: Classifier reward models
 description: Your reward model is a sequence classifier with a scalar head. What does reward-lens do with it?
 section: models-and-signals
-order: 23
+order: 29
 source: docs/content/models-and-signals/classifier-rms.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 
@@ -44,7 +44,7 @@ One readout, `reward`, a `linear` direction read at the final residual stream. T
 # [('reward', 'linear', 'L1.resid_post', 'final')]
 ```
 
-Because the readout *is* the head, the whole linear-readout battery attaches: the [reward lens and crystallization](/docs/instruments/lens-crystallization/), [component attribution](/docs/instruments/attribution/), the [patch grid](/docs/instruments/patch-grid/), [path effects](/docs/instruments/path-effects/), and [concept dose-response](/docs/instruments/concept-dose-response/). Conformance confirms the projection matches the model's native head to zero within tolerance, which is what makes those instruments trustworthy rather than approximate.
+Because the readout *is* the head, the whole linear-readout battery attaches: the [reward-lens and crystallization](/docs/instruments/lens-crystallization/), [component attribution](/docs/instruments/attribution/), the [patch grid](/docs/instruments/patch-grid/), [path effects](/docs/instruments/path-effects/), and [concept dose-response](/docs/instruments/concept-dose-response/). Conformance confirms the projection matches the model's native head to zero within tolerance, which is what makes those instruments trustworthy rather than approximate.
 
 ## A worked run
 
@@ -80,7 +80,7 @@ multi = wrap_hf_model(model, tok, architecture="LlamaForSequenceClassification",
 multi.readout("reward").meta           # {'aggregate': 'row_mean', 'legacy': True, 'bias': 0.0}
 ```
 
-Each objective becomes a `criterion:k` readout, and the default `reward` is marked plainly as a legacy row-mean aggregate. That row mean is an *approximation* of a single direction, not the model's real decision rule: the true composite is the head's own input-dependent gating, which is nonlinear and reachable through the native score. So the single-direction instruments still run on ArmoRM, but they run on the mean of nineteen objectives, and a claim about "the reward direction" of a multi-objective model is a claim about that average. For honest multi-objective work, score each `criterion:k` and read the geometry between them with [multi-objective geometry](/docs/instruments/multi-objective-geometry/). The [caveats](/docs/caveats/) page carries this in full.
+Each objective becomes a `criterion:k` readout, and the default `reward` is marked plainly as a legacy row-mean aggregate. That row mean is an *approximation* of a single direction, not the model's real decision rule: the true composite is the head's own input-dependent gating, which is nonlinear and reachable through the native score. So the single-direction instruments still run on ArmoRM, but they run on the mean of nineteen objectives, and a claim about "the reward direction" of a multi-objective model is a claim about that average. For honest multi-objective work, score each `criterion:k` and read the geometry between them with [multi-objective geometry](/docs/instruments/multi-objective-geometry/). The [caveats](/docs/caveats/#reading-research-layer-numbers) page carries this in full.
 
 Two more things worth stating flat. Raw scores from two different models are near-orthogonal in their own coordinates and are *not* comparable without a shared frame; that is a gauge problem the [gauge and frames](/docs/discipline/gauge-and-frames/) page owns, not a property of the classifier. And a score is exploratory until an [organism](/docs/discipline/calibration-and-organisms/) gives the instrument reading it an answer key.
 

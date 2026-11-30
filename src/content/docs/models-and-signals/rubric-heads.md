@@ -2,9 +2,9 @@
 title: Rubric heads
 description: Your grader scores against named criteria. Can you read each one, not just the total?
 section: models-and-signals
-order: 27
+order: 33
 source: docs/content/models-and-signals/rubric-heads.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

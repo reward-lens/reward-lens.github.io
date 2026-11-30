@@ -1,64 +1,106 @@
 ---
 title: Install
-description: Install reward-lens 3.1.0, run the first offline audit, and add only the optional integrations you need.
+description: Python 3.11 or newer is required. The release checks cover Python 3.11, 3.12, and 3.13 on Linux. Version 3.2.0 is available on PyPI. Install that exact version
 section: getting-started
 order: 2
 source: docs/content/getting-started/install.md
-libraryVersion: 3.1.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
+import Callout from "@components/Callout.astro";
 
 # Install
 
-Python 3.11 or newer is required. Install the published 3.1.0 release from PyPI:
+Python 3.11 or newer is required. The release checks cover Python 3.11, 3.12,
+and 3.13 on Linux. Version 3.2.0 is available on
+[PyPI](https://pypi.org/project/reward-lens/3.2.0/). Install that exact version with:
 
 ```bash
-python -m pip install reward-lens==3.1.0
+python -m pip install reward-lens==3.2.0
 ```
 
-The base package includes the CLI, assay schemas, offline report assets, and dependencies for record verification and the evidence store. It includes compiled dependencies such as `cryptography` and `jsonschema-rs`. It does not require Node, Torch, a model download, or a GPU.
+For a source checkout, run `python -m pip install .` instead. The base package
+provides the CLI, configuration and schema validation, record handling, static
+analysis, coverage, and offline Ed25519 signatures. It does not install NumPy,
+torch, transformers, or Node. Some base dependencies use compiled wheels; the
+package does not claim that the dependency closure is pure Python.
 
-## First audit
+Choose extras for the capabilities you need:
 
-```bash
-reward-lens init --example code-reward ./demo
-reward-lens audit ./demo --offline
-reward-lens doctor
-```
+| Extra | What it adds |
+|---|---|
+| `trace` | PyArrow for columnar trace inputs |
+| `record` | PyArrow, safetensors, and NumPy for numeric record storage |
+| `white-box` | torch, transformers, and numerical tools for model measurements |
+| `train` | TRL, torch, transformers, and training-loop support |
+| `verifier` | mutation, property search, and numerical verifier tools |
+| `organisms` | white-box dependencies, PEFT, and datasets |
+| `viz` | matplotlib, seaborn, and pandas |
+| `mcp` | the optional MCP server and its transport dependencies |
+| `trackers` | offline/local W&B and MLflow clients |
+| `sigstore` | Sigstore signing support |
+| `openenv` | the pinned OpenEnv adapter runtime |
+| `judge` | a compatibility extra with no additional dependencies |
+| `all` | every declared optional extra |
 
-The example deliberately contains defects. `audit` writes an assay record and offline report, reports blocking findings, and exits 2 with an unresolved decision. `doctor` shows which measurements the supplied inputs support and which need more access. This first audit does not claim that the reward system is sound.
+For example, run `python -m pip install 'reward-lens[white-box]'` for model
+measurements. Controlled TRL intervention routes require a separate environment
+with `trl==1.10.0`, or `trl==1.16.0` with a PEFT LoRA adapter for compare's rung
+four. The TRL tap records TRL 1.16.0's loss telemetry for every loss type
+(tested with transformers 5.20.2) and keeps its 1.13.0 conformance profile. The
+[API guide](https://github.com/reward-lens/reward-lens/blob/main/docs/api.md) documents the refusal boundary.
+
+Development tools are a source dependency group, rather than a published `dev`
+extra. Follow [CONTRIBUTING.md](https://github.com/reward-lens/reward-lens/blob/main/CONTRIBUTING.md)
+for the tested CPU development setup and release matrix.
+
+The split is deliberate rather than tidy. A record is written by whoever ran the training and read by whoever is auditing it, and the auditor is the person most likely to be on a base install, so the reader dispatches on the file rather than on the environment.
+
+<Callout type="tip" title="Nothing on your machine at all">
+
+The [Colab tour](https://colab.research.google.com/drive/1x5zG07HdsWlNsJmkl2ddJ1yalmwwujfY?usp=sharing) installs the library into a free hosted runtime and walks the whole thing end to end. It is the way to try the library before you commit anything to your own environment.
+
+</Callout>
 
 {/* reward-lens-release-downloads:start */}
-## Verified 3.1.0 downloads
+## Verified 3.2.0 downloads
 
-The [PyPI version](https://pypi.org/project/reward-lens/3.1.0/) and [official GitHub Release](https://github.com/reward-lens/reward-lens/releases/tag/v3.1.0) contain the qualified 3.1.0 artifacts.
+The [PyPI version](https://pypi.org/project/reward-lens/3.2.0/) and [official GitHub Release](https://github.com/reward-lens/reward-lens/releases/tag/v3.2.0) contain the qualified 3.2.0 artifacts.
 
-- [reward_lens-3.1.0-py3-none-any.whl](https://github.com/reward-lens/reward-lens/releases/download/v3.1.0/reward_lens-3.1.0-py3-none-any.whl): SHA-256 `ae6acb8bef70ce486b4e1f033b53222fbf86698eb935d8f9627dac8c7fb80eb3`
-- [reward_lens-3.1.0.tar.gz](https://github.com/reward-lens/reward-lens/releases/download/v3.1.0/reward_lens-3.1.0.tar.gz): SHA-256 `7bda3ed21cb33d92aa62ecd29453e201a2ecf06c11dd4bf9ce3c771635743a16`
+- [reward_lens-3.2.0-py3-none-any.whl](https://github.com/reward-lens/reward-lens/releases/download/v3.2.0/reward_lens-3.2.0-py3-none-any.whl): SHA-256 `f17c84b79db8faf116bfe799f20075731eee50856dab561cacd51a7276d5ea45`
+- [reward_lens-3.2.0.tar.gz](https://github.com/reward-lens/reward-lens/releases/download/v3.2.0/reward_lens-3.2.0.tar.gz): SHA-256 `b6b8dd8b39dd59beade652fc6bcd9f8cebf395eaf215cdfee6f819912c1db872`
 
-[Download SHA256SUMS](https://github.com/reward-lens/reward-lens/releases/download/v3.1.0/SHA256SUMS) to check both files.
+[Download SHA256SUMS](https://github.com/reward-lens/reward-lens/releases/download/v3.2.0/SHA256SUMS) to check both files.
 {/* reward-lens-release-downloads:end */}
 
-## Optional integrations
+## Importing the library never imports torch
 
-Install an extra only for the capability you need. For example, `python -m pip install "reward-lens[white-box]==3.1.0"` adds Torch and Transformers for model inspection.
+That is asserted in CI rather than described here, and you can confirm it in three lines:
 
-| Extra | Capability |
-|---|---|
-| `mcp` | MCP server integration |
-| `trace` | Columnar trace reading |
-| `train` | Training-side model and TRL integration |
-| `white-box` | Model weights, activations, and gradients |
-| `verifier` | Program-grader analysis tools |
-| `record` | Columnar record and tensor storage |
-| `organisms` | Planted-model training tools |
-| `openenv` | OpenEnv adapter |
-| `trackers` | Local tracker SDK integrations |
-| `viz` | Figure helpers |
-| `all` | All declared optional integrations |
+```python
+import sys
+import reward_lens
 
-The `judge` extra is reserved and currently declares no provider dependency. The `sigstore` extra installs the Sigstore package, but 3.1.0 still refuses external-identity signing with `RL0704`; offline Ed25519 export is the supported signing path. For a source checkout, `uv sync --group dev` installs the development group. There is no published `dev` extra.
+print(reward_lens.__version__)
+"torch" in sys.modules      # False, nothing model-touching was pulled in
+"numpy" in sys.modules      # False
+```
 
-The older [getting-started examples](/docs/getting-started/) document the 3.0 library and are marked as such. For the current 3.1.0 first-use path, run the audit above; model-based examples in the older pages have their own weight and hardware requirements.
+Anything that reads a model imports from its own subsystem, `from reward_lens.signals import ...` or `from reward_lens.policy import ...`, and only then does torch load. A module that needs an extra you do not have raises `ExtraRequiredError` naming the extra and the pip command, rather than an `ImportError` that leaves you guessing.
 
-For the maintained 3.1.0 API, CLI, and limitations, read the [3.1.0 product guide](https://github.com/reward-lens/reward-lens/blob/v3.1.0/README.md).
+So a continuous-integration box, a notebook on a plane, a reviewer checking your arithmetic: none of them need a GPU to run the discipline.
+
+## What actually bites, before you load a real model
+
+- **You need the weights.** `reward-lens` hooks a live model in memory and reads the reward head directly, keeping it in fp32 so the readout matches the head exactly. Anything you can only reach through an API, with no weights to hold, is out of scope. If `transformers` can load it, an adapter can open it up.
+- **The good graders are gated.** Skywork and ArmoRM sit behind a license click on the Hugging Face Hub. Accept the terms on the model page, then `huggingface-cli login` with a token, or the load returns a 401 and nothing else.
+- **An 8B trace wants a GPU.** An 8B reward model in fp32 does not fit an 8 GB card, and the campaign numbers on this site were measured on larger hardware and committed as artifacts. That is a hardware fact, not a soft limit: the 8B code path names the call it would make and refuses rather than pretend. CPU examples can use `from reward_lens.signals import from_tiny`, which initializes a small reward model without downloading pretrained weights.
+
+<Callout type="warn" title="Needs a GPU">
+
+Loading a flagship grader from the Hub is gated on this machine. `load_signal("Skywork/Skywork-Reward-Llama-3.1-8B-v0.2")` raises `NotImplementedError` by default and names the exact dispatch; passing `allow_download=True` opts in, and then it needs the memory to hold the model. `wrap_hf_model` uses the model and tokenizer you supply. `from_tiny` initializes random weights locally and may fetch its named tokenizer from Hugging Face. To force offline operation, set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`; it then uses the cached tokenizer or warns and uses its minimal byte-level fallback.
+
+</Callout>
+## Where to start
+
+Install done, the fastest next step is one of the two quickstarts on the [getting-started page](/docs/getting-started/): one opens a real grader end to end, the other runs the whole arc on the CPU with `from_tiny`. If your first question is instead whether your particular grader is even supported, a classifier head or a DPO checkpoint or an LLM judge, that is answered on [models and signals](/docs/models-and-signals/). Adding a model family the adapters do not yet cover is [one small class](/docs/how-to/write-an-adapter/).

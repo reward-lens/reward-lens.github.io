@@ -2,9 +2,9 @@
 title: Compare two reward models
 description: Two reward models each reduce to a direction w_r. How aligned are they?
 section: how-to
-order: 14
+order: 20
 source: docs/content/how-to/compare-two-models.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 import Callout from "@components/Callout.astro";
@@ -76,7 +76,7 @@ This is the gate doing its job. A frameless cross-model comparison is not downgr
 
 <Callout type="warn" title="Needs a GPU">
 
-Reproducing the real $0.005$ raw cosine and its canonicalization needs both reward models resident in fp32, which does not fit an 8 GB GPU. The $0.005$ quoted above is read from committed artifacts. On this hardware the mechanism runs on the synthetic and tiny paths; the 8B canonicalization is gated.
+Reproducing the real $0.005$ raw cosine and its canonicalization needs both reward models resident in fp32, which does not fit an 8 GB GPU. The archived result above is read from committed artifacts. On this hardware the mechanism runs on the synthetic and tiny paths; the 8B canonicalization is gated.
 
 </Callout>
 See also: [gauge and frames](/docs/discipline/gauge-and-frames/), [`effective_angle`](/docs/api/geometry/#reward_lens.geometry.canonical.effective_angle), [`fit_frame`](/docs/api/geometry/#reward_lens.geometry.frame.fit_frame).

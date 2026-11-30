@@ -2,9 +2,9 @@
 title: Implicit (DPO) rewards
 description: Your DPO checkpoint never had a reward head. Can you still treat it as a reward model?
 section: models-and-signals
-order: 26
+order: 32
 source: docs/content/models-and-signals/implicit-dpo.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

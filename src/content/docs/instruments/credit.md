@@ -2,9 +2,9 @@
 title: Credit geometry
 description: Which turn of that forty-turn episode actually got the reward, and can you prove your answer adds up?
 section: instruments
-order: 45
+order: 51
 source: docs/content/instruments/credit.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

@@ -2,9 +2,9 @@
 title: Coming from v1.0
 description: Did the rewrite break your old code? Most of it, yes, and this page is the map. The v1 flat API was kept alive through v2.0 by a lazy accessor and retired in
 section: root
-order: 115
+order: 124
 source: docs/content/migration.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers:
 - '1.0'
 - '2.0'
@@ -64,7 +64,7 @@ The 1.0 library was a bag of primitives that returned numpy arrays and floats. R
 - **A frame for cross-model comparison.** Two reward directions in raw coordinates are not comparable, and 2.0 refuses the comparison rather than handing back a coordinate artifact. See [gauge and frames](/docs/discipline/gauge-and-frames/).
 - **More than a classifier.** 1.0 spoke one reward dialect. The `RewardSignal` protocol now covers eight substrates (classifier, generative judge, process, implicit DPO, rubric, trajectory, dense, ensemble), and every instrument attaches to all of them unchanged. See [models and signals](/docs/models-and-signals/).
 
-The honesty thread runs straight through this. Rank a model's components by how much attribution assigns them, rank them again by how much causal patching says they carry, and on `Skywork-Reward-Llama-3.1-8B-v0.2` the two rankings correlate at Spearman $\rho = -0.171$. Negative. On ArmoRM the same comparison sits near zero at $+0.047$. The place a reward visibly accumulates is not always the place that causes it, and 1.0 had no way to flag that a cheap observational number was being quoted as a causal one. 2.0 does. See [observational vs causal](/docs/concepts/observational-vs-causal/) and [interpreting results honestly](/docs/caveats/).
+The honesty thread runs straight through this. Rank a model's components by how much attribution assigns them, rank them again by how much causal patching says they carry, and on `Skywork-Reward-Llama-3.1-8B-v0.2` the two rankings correlate at Spearman $\rho = -0.171$. Negative. On ArmoRM the same comparison sits near zero at $+0.047$. The place a reward visibly accumulates is not always the place that causes it, and 1.0 had no way to flag that a cheap observational number was being quoted as a causal one. 2.0 does. See [observational vs causal](/docs/concepts/observational-vs-causal/) and [interpreting results honestly](/docs/caveats/#reading-research-layer-numbers).
 
 ## The same analysis, before and after
 

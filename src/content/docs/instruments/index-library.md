@@ -2,9 +2,9 @@
 title: The index library
 description: Sometimes you do not want a whole instrument, you want one number.
 section: instruments
-order: 51
+order: 57
 source: docs/content/instruments/index-library.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 

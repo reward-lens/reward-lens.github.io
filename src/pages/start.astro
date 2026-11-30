@@ -6,8 +6,8 @@
  * A procedure, not an essay. No prerequisites section: there is one
  * prerequisite, it is a Python version, and it is one line in the strip.
  *
- * The first section gives the current 3.1.0 offline audit without claiming
- * captured output before publication. The later library walkthrough is an
+ * The first section gives the 3.2.0 first run exactly as the library README
+ * states it, without claiming captured output. The later library walkthrough is an
  * explicitly labelled 3.0.0 capture; its date and environment are recorded
  * in `components/start/transcript.ts`. `verified` stays false on those blocks
  * because CI does not rerun that historical transcript.
@@ -33,11 +33,11 @@ import CodeBlock from "@components/base/code-block.astro";
 import InstallStrip from "@components/base/install-strip.astro";
 import RefusalCard from "@components/base/refusal-card.astro";
 import * as transcript from "@components/start/transcript";
-import { fill } from "@components/base/data";
+import { fill, requireRelease } from "@components/base/data";
 import { copy, nav, ui } from "../copy";
 
 const start = copy.start as Record<string, string>;
-const home = copy.home as Record<string, Record<string, string>>;
+const release = requireRelease("/start/");
 
 /* The four destinations. `nav.footer_groups` already groups the site by what a
    reader came to do, and "Use it" is this page's group, so the labels are read
@@ -70,8 +70,10 @@ for (const [name, value] of Object.entries(transcript)) {
 }
 
 const versionCommand = 'python -c "import reward_lens; print(reward_lens.__version__)"';
-const firstAuditCommand = "reward-lens init --example code-reward ./demo\nreward-lens audit ./demo --offline\nreward-lens doctor";
-const capabilitiesCommand = "reward-lens capabilities --substrate NEURAL_GEN";
+/* The README's first run at the release tag, comments included. */
+const firstRunCommand =
+  "reward-lens init --example code-reward demo   # exit 0\nreward-lens audit demo                        # exit 2: unresolved";
+const productGuide = `https://github.com/reward-lens/reward-lens/blob/v${release.latest}/README.md`;
 const extraCommand = "pip install 'reward-lens[verifier]'";
 
 /* The accessible name for an output pane that scrolls. Both halves are the
@@ -87,32 +89,19 @@ const regionAria = fill(ui.code_region_aria, { name: ui.code_output_label });
     <section class="st__section" aria-labelledby="st-install" data-release-start>
       <h2 class="visually-hidden" id="st-install">{start.title}</h2>
       <InstallStrip size="lead" />
-      <p class="type-body measure st__lede">Python 3.11 or newer is required for reward-lens 3.1.0. The first offline audit uses the bundled code-reward example:</p>
+      <p class="type-body measure st__lede">Python 3.11 or newer is required for reward-lens {release.latest}. The first run uses the bundled code-reward example:</p>
       <div class="st__block">
-        <CodeBlock code={firstAuditCommand} lang="bash" label="3.1.0 first audit" />
+        <CodeBlock code={firstRunCommand} lang="bash" label={`${release.latest} first run`} />
       </div>
-      <p class="type-body measure st__lede">The example has deliberate defects. Audit writes a record and report, then exits 2 with blocking findings and an unresolved decision. Doctor reports what the supplied inputs can measure.</p>
-      <p class="type-body measure st__lede">For the maintained 3.1.0 API, CLI, and limitations, read the <a href="https://github.com/reward-lens/reward-lens/blob/v3.1.0/README.md">3.1.0 product guide</a>.</p>
+      <p class="type-body measure st__lede"><code>init</code> writes a small project whose grader has a real defect, and <code>audit</code> examines it in about a minute without calling a model. The run ends <code>unresolved</code> with exit code 2, because the defect is filed for review and only a confirmed finding makes the verdict <code>rejected</code> (exit 1). The record and the one-file report are written to <code>demo/assays/</code>.</p>
+      <p class="type-body measure st__lede">reward-lens is Beta, and this release states no accuracy figure for its own audit. <a href="/docs/caveats/">Known limits</a> says what was measured, what was not, and what is known wrong. For the commands, exit codes and the other examples, read the <a href={productGuide}>{release.latest} README</a>.</p>
     </section>
 
     <section class="st__section" aria-labelledby="st-history" data-historical-example>
       <h2 class="type-h3" id="st-history">Captured 3.0.0 library example</h2>
-      <p class="type-body measure st__lede">The commands and output panes below were captured from the published 3.0.0 library on 11 August 2026. They document that version's measurement workflow; the 3.1.0 audit above is the current first-use route.</p>
+      <p class="type-body measure st__lede">The commands and output panes below were captured from the published 3.0.0 library on 11 August 2026. They document that version's measurement workflow; the {release.latest} first run above is the current route.</p>
       <div class="st__block">
         <CodeBlock code={versionCommand} lang="bash" label="Captured 3.0.0 version" output={transcript.version} />
-      </div>
-    </section>
-
-    <section class="st__section" aria-labelledby="st-capabilities">
-      <h2 class="type-h3" id="st-capabilities">{home.install_next.heading}</h2>
-      <p class="type-body measure st__lede">{home.install_next.body}</p>
-      <div class="st__block">
-        <CodeBlock
-          code={capabilitiesCommand}
-          lang="bash"
-          label={capabilitiesCommand}
-          output={transcript.capabilities}
-        />
       </div>
     </section>
 
@@ -222,8 +211,8 @@ const regionAria = fill(ui.code_region_aria, { name: ui.code_output_label });
 
   /* The output goes UNDER the command on this page, at every width, instead of
      beside it above --bp-lg.
-     Found by opening the 1440 capture: `reward-lens capabilities` prints a
-     hundred columns and the card renderer prints a hundred and fifty, and in a
+     Found by opening the 1440 capture: the card renderer prints a hundred and
+     fifty columns, and in a
      half-width pane every line was cut mid-word at the right edge. The pane
      scrolls, so nothing was lost, but a first-run page whose every output looks
      truncated is a page that reads as broken on the one screen it exists to

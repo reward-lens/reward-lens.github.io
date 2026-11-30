@@ -2,9 +2,9 @@
 title: Bradley-Terry and preference
 description: Where does the reward model's number come from? Not from a rule anyone wrote down. It comes from fitting one specific probabilistic model to pairs of human
 section: theory
-order: 95
+order: 101
 source: docs/content/theory/bradley-terry.md
-libraryVersion: 3.0.0
+libraryVersion: 3.2.0
 staleMarkers: []
 ---
 
