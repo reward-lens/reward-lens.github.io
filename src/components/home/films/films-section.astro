@@ -1,0 +1,593 @@
+---
+/**
+ * How it works: six short films of reward-lens at work, right under the hero.
+ *
+ * The films are live DOM drawn by `design/films/engine`, the demo player's
+ * engine, so every frame is exact and every word on screen stays sharp. This
+ * component owns what is around them: the bench the window rests on, the
+ * window, one play button and the row of names under it. `reel.ts` runs it
+ * (scroll picks the film, the names show progress, the bench follows the
+ * pointer) and is loaded only when the section is near.
+ *
+ * WITHOUT SCRIPTING the section is the six names, each with a line on what its
+ * film shows. The window is not rendered: an empty screen is worse than none.
+ */
+import { copy } from "../../../copy";
+
+interface FilmCopy {
+  title: string;
+  desc: string;
+}
+interface FilmsCopy {
+  title: string;
+  list: FilmCopy[];
+}
+
+const films = (copy.home as Record<string, unknown>).films as FilmsCopy | undefined;
+if (!films?.list?.length) {
+  throw new Error(
+    "home films: copy.yaml:home.films is missing or has no list, so the film section has no words.",
+  );
+}
+const n = films.list.length;
+---
+
+<section class="films" id="films" aria-labelledby="films-heading" data-films style={`--films-n: ${n}`}>
+  <div class="films__head wrap">
+    <h2 class="films__title type-display-2" id="films-heading">{films.title}</h2>
+  </div>
+
+  <div class="films__track" data-films-track>
+    <div class="films__sticky" data-films-sticky>
+      <div class="films__stage" data-films-stage>
+        <canvas class="films__bench" data-films-bench aria-hidden="true"></canvas>
+
+        <div class="films__frame" data-films-frame>
+          <div
+            class="films__window"
+            id="films-window"
+            data-films-window
+            tabindex="0"
+            role="group"
+            aria-roledescription="film"
+            aria-label={`${films.list[0].title}, film 1 of ${n}`}
+            aria-describedby="films-text"
+          >
+          </div>
+          <button class="films__pp" type="button" data-films-pp data-state="playing" aria-label="Pause" aria-controls="films-window">
+            <svg class="films__i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+            <svg class="films__i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.6v8.8L12.4 8z" /></svg>
+            <svg class="films__i-again" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 8.6A4.6 4.6 0 1 0 4.9 4.6M4.6 2.2v2.8h2.8" /></svg>
+          </button>
+        </div>
+
+        <p class="films__narr type-body-sm" data-films-narr aria-hidden="true"></p>
+
+        <nav class="films__chapters" aria-label="Films">
+          <div
+            class="films__scrub"
+            data-films-scrub
+            role="slider"
+            tabindex="0"
+            aria-label="Position in the film"
+            aria-valuemin="0"
+            aria-valuemax="30"
+            aria-valuenow="0"
+            aria-valuetext="0:00 of 0:30"
+          >
+            <span class="films__fill" data-films-fill></span>
+          </div>
+          <ol class="films__list">
+            {
+              films.list.map((f, i) => (
+                <li class="films__item">
+                  <button
+                    class="films__chapter"
+                    type="button"
+                    data-film={i}
+                    data-title={f.title}
+                    data-active={i === 0 ? "" : undefined}
+                    aria-current={i === 0 ? "true" : "false"}
+                    aria-controls="films-window"
+                  >
+                    <span class="films__rule" aria-hidden="true" />
+                    <span class="films__name type-body">{f.title}</span>
+                    <span class="films__desc type-body-sm">{f.desc}</span>
+                  </button>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <p class="films__sr" id="films-text" data-films-text></p>
+</section>
+
+<style>
+  /* ------------------------------------------------------------------ the section */
+
+  .films {
+    /* The header's height, measured by the script below before the reel loads. */
+    --films-top: 4rem;
+    /* One film's stretch of scroll, and the whole run of six. reel.ts uses the
+       same rule, so the page does not change height when the films arrive. */
+    --films-step: clamp(380px, calc((100svh - var(--films-top)) * 0.68), 720px);
+    --films-run: calc(var(--films-step) * (var(--films-n) - 0.2));
+    position: relative;
+    padding-block: var(--space-9) var(--space-8);
+    min-width: 0;
+  }
+
+  .films__head {
+    margin-bottom: var(--space-7);
+  }
+  .films__title {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .films__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ------------------------------------------------------------------ without scripting: a list */
+
+  .films__bench,
+  .films__frame,
+  .films__narr,
+  .films__scrub {
+    display: none;
+  }
+  .films__chapters {
+    width: 100%;
+    max-width: min(var(--grid-max), 100%);
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+  }
+  .films__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .films__chapter {
+    appearance: none;
+    display: grid;
+    gap: var(--space-1);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+  }
+  .films__rule {
+    display: none;
+  }
+  .films__desc {
+    color: var(--ink-2);
+    max-width: min(var(--measure-prose), 100%);
+  }
+
+  /* ------------------------------------------------------------------ with scripting: the reel */
+
+  :global(:root[data-js]) .films__track {
+    position: relative;
+    height: calc(var(--films-run) + 100svh - var(--films-top));
+  }
+  :global(:root[data-js]) .films__sticky {
+    position: sticky;
+    top: var(--films-top);
+    height: calc(100svh - var(--films-top));
+  }
+
+  /*
+   * The stage is the screen under the header. The window is as large as the
+   * stage allows at 12:7 (the films' own 1440 x 840), with the bench showing
+   * around it on every side, and the names take one row under it, exactly as
+   * wide as the window.
+   */
+  :global(:root[data-js]) .films__stage {
+    --chap-h: 4.5rem;
+    --mx: clamp(var(--space-4), 9cqw, 13rem);
+    --my: clamp(var(--space-4), 5cqh, var(--space-7));
+    --fw: min(100cqw - 2 * var(--mx), (100cqh - var(--chap-h) - 2 * var(--my)) * 12 / 7);
+    --fh: calc(var(--fw) * 7 / 12);
+    --gap: var(--space-5);
+    container-type: size;
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) var(--chap-h);
+    justify-items: center;
+    align-items: center;
+  }
+
+  /* The bench: the same ruling as the pocket lab's table, fading out toward the room. */
+  :global(:root[data-js]) .films__bench {
+    display: block;
+    position: absolute;
+    inset: 0 0 var(--chap-h) 0;
+    width: 100%;
+    height: calc(100% - var(--chap-h));
+    pointer-events: none;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+      linear-gradient(to bottom, transparent, black 9%, black 88%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, black 7%, black 93%, transparent),
+      linear-gradient(to bottom, transparent, black 9%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  :global(:root[data-js]) .films__frame {
+    display: block;
+    position: relative;
+    grid-row: 1;
+    width: var(--fw);
+    height: var(--fh);
+  }
+  .films__window {
+    position: absolute;
+    inset: 0;
+    border: var(--border-w) solid var(--line-strong);
+    border-radius: var(--radius-2);
+    background: var(--ground);
+    box-shadow: var(--shadow-overlay);
+    overflow: hidden;
+    outline-offset: var(--focus-offset);
+    /* the films' own layering stays inside the window */
+    isolation: isolate;
+  }
+  /* The films are drawn on their own dark screen in either theme, so before they
+     arrive the window is the darkest ink there is, not the light page. */
+  :global(:root[data-theme="light"]) .films__window {
+    border-color: var(--line-control);
+    background: var(--ink);
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme="dark"])) .films__window {
+      border-color: var(--line-control);
+      background: var(--ink);
+    }
+  }
+  .films__window:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+  }
+
+  /* One control, beside the window's lower right corner. */
+  .films__pp {
+    position: absolute;
+    z-index: 1;
+    left: calc(100% + var(--space-4));
+    bottom: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: var(--border-w) solid var(--line-control);
+    border-radius: var(--radius-2);
+    background: var(--ground);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-1) var(--ease-ui),
+      border-color var(--dur-1) var(--ease-ui);
+  }
+  .films__pp:hover {
+    background: var(--surface-2);
+  }
+  .films__pp:active {
+    background: var(--surface-3);
+  }
+  .films__pp:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+  .films__pp svg {
+    display: none;
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .films__pp .films__i-play path {
+    fill: currentColor;
+  }
+  .films__pp[data-state="playing"] .films__i-pause,
+  .films__pp[data-state="paused"] .films__i-play,
+  .films__pp[data-state="ended"] .films__i-again {
+    display: block;
+  }
+
+  /* ------------------------------------------------------------------ the names under the window */
+
+  :global(:root[data-js]) .films__chapters {
+    position: relative;
+    grid-row: 2;
+    align-self: start;
+    width: var(--fw);
+    max-width: none;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  :global(:root[data-js]) .films__list {
+    display: grid;
+    grid-template-columns: repeat(var(--films-n), minmax(0, 1fr));
+    column-gap: var(--gap);
+    gap: 0 var(--gap);
+    height: 100%;
+  }
+  :global(:root[data-js]) .films__item {
+    min-width: 0;
+  }
+  :global(:root[data-js]) .films__chapter {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding-top: var(--space-4);
+    color: var(--ink-3); /* ink3-ok: on --ground */
+    cursor: pointer;
+    transition: color var(--dur-2) var(--ease-ui);
+  }
+  :global(:root[data-js]) .films__rule {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--border-w);
+    background: var(--line-strong);
+    transition: background-color var(--dur-2) var(--ease-ui);
+  }
+  :global(:root[data-js]) .films__name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :global(:root[data-js]) .films__desc {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  :global(:root[data-js]) .films__chapter:hover {
+    color: var(--ink-2);
+  }
+  :global(:root[data-js]) .films__chapter:hover .films__rule {
+    background: var(--line-control);
+  }
+  :global(:root[data-js]) .films__chapter[data-active] {
+    color: var(--ink);
+  }
+  :global(:root[data-js]) .films__chapter:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--radius-1);
+  }
+
+  /*
+   * The film's progress, drawn over the active name's rule. It is the one
+   * slider: press on it, or drag along it, to move through the film. It sits
+   * in the active column and moves with the film.
+   */
+  :global(:root[data-js]) .films__scrub {
+    --at: 0;
+    --col: calc((100% - (var(--films-n) - 1) * var(--gap)) / var(--films-n));
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--space-2) * -1);
+    left: calc(var(--at) * (var(--col) + var(--gap)));
+    width: var(--col);
+    height: calc(var(--space-4) + var(--border-w));
+    cursor: pointer;
+    touch-action: pan-y;
+    transition: left var(--dur-3) var(--ease-enter);
+  }
+  .films__scrub::before {
+    /* the track the fill runs along, thickening under the pointer */
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--space-2);
+    height: var(--border-w);
+    background: var(--line-strong);
+    transform-origin: 50% 0;
+    transition: transform var(--dur-1) var(--ease-ui);
+  }
+  .films__fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--space-2);
+    height: var(--border-w);
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .films__scrub:hover::before,
+  .films__scrub[data-drag]::before,
+  .films__scrub:hover .films__fill,
+  .films__scrub[data-drag] .films__fill {
+    height: var(--space-1);
+  }
+  .films__scrub:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+    border-radius: var(--radius-1);
+  }
+
+  /* ------------------------------------------------------------------ narrower screens */
+
+  /* The bench's margin is too narrow to hold the button: it goes on the window's corner. */
+  @media (max-width: 63.9375rem) /* --bp-lg */ {
+    .films__pp {
+      left: auto;
+      right: var(--space-3);
+      bottom: var(--space-3);
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+
+  /*
+   * Phones. The window takes the width; its captions would be too small to
+   * read, so the line that is showing runs under it instead. The names become
+   * six short rules with the open film's name under them.
+   */
+  @media (max-width: 47.4375rem) /* --bp-md */ {
+    :global(:root[data-js]) .films__stage {
+      --mx: var(--page-pad);
+      --chap-h: 3.75rem;
+      --fw: calc(100cqw - 2 * var(--mx));
+      --gap: var(--space-2);
+      grid-template-rows: minmax(0, 1fr) auto auto var(--chap-h) minmax(0, 1fr);
+      row-gap: var(--space-4);
+    }
+    :global(:root[data-js]) .films__bench {
+      inset: 0;
+      height: 100%;
+      opacity: 0.55;
+    }
+    :global(:root[data-js]) .films__frame {
+      grid-row: 2;
+    }
+    :global(:root[data-js]) .films__narr {
+      display: block;
+      position: relative;
+      grid-row: 3;
+      width: var(--fw);
+      min-height: calc(3 * 1.52em);
+      margin: 0;
+      color: var(--ink-2);
+    }
+    :global(:root[data-js]) .films__chapters {
+      grid-row: 4;
+    }
+    :global(:root[data-js]) .films__chapter {
+      padding-top: var(--space-3);
+    }
+    :global(:root[data-js]) .films__name {
+      opacity: 0;
+    }
+    :global(:root[data-js]) .films__chapter[data-active] .films__name {
+      opacity: 1;
+      overflow: visible;
+    }
+  }
+
+  /* A phone on its side: the window takes the height and the narration stands beside it. */
+  @media (max-height: 29.9375rem) /* --bp-sm */ and (min-width: 47.5rem) /* --bp-md */ {
+    :global(:root[data-js]) .films__stage {
+      --chap-h: 3.25rem;
+      --my: var(--space-3);
+      --mx: var(--space-5);
+      --fw: min(60cqw, (100cqh - var(--chap-h) - 2 * var(--my)) * 12 / 7);
+      --gap: var(--space-2);
+      grid-template-columns: var(--fw) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) var(--chap-h);
+      column-gap: var(--space-5);
+      padding-inline: var(--mx);
+      justify-items: start;
+    }
+    :global(:root[data-js]) .films__frame {
+      grid-column: 1;
+    }
+    :global(:root[data-js]) .films__chapters {
+      grid-column: 1;
+    }
+    :global(:root[data-js]) .films__chapter {
+      padding-top: var(--space-3);
+    }
+    :global(:root[data-js]) .films__name {
+      opacity: 0;
+    }
+    :global(:root[data-js]) .films__chapter[data-active] .films__name {
+      opacity: 1;
+      overflow: visible;
+    }
+    :global(:root[data-js]) .films__narr {
+      display: block;
+      position: relative;
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      margin: 0;
+      color: var(--ink-2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(:root[data-js]) .films__scrub {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * The reel's layout is in place as soon as scripting is on (the CSS above),
+   * so the films can arrive late without moving anything. They load when the
+   * reader is within a quarter of a screen of them, and never while the page is
+   * still loading: fetching them early would slow the hero down on a phone.
+   */
+  const section = document.querySelector<HTMLElement>("[data-films]");
+  const reelTrack = section?.querySelector<HTMLElement>("[data-films-track]");
+  const bar = document.querySelector<HTMLElement>(".nav-shell");
+  if (section && bar) section.style.setProperty("--films-top", `${Math.round(bar.getBoundingClientRect().height)}px`);
+  if (section && reelTrack && "IntersectionObserver" in window) {
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      import("./reel").then(({ mountReel }) => mountReel(section));
+    };
+    const watch = (rootMargin: string) => {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          start();
+        },
+        { rootMargin },
+      );
+      // The track, not the section: the section's heading can sit on the first screen.
+      io.observe(reelTrack);
+    };
+    // A reader who gets here before the page has loaded is not kept waiting.
+    watch("0px");
+    const settled = () => {
+      const w = window as Window & { requestIdleCallback?: (fn: () => void, o?: { timeout: number }) => number };
+      const arm = () => watch("0px 0px 25% 0px");
+      if (w.requestIdleCallback) w.requestIdleCallback(arm, { timeout: 3000 });
+      else window.setTimeout(arm, 1200);
+    };
+    if (document.readyState === "complete") settled();
+    else window.addEventListener("load", settled, { once: true });
+  }
+</script>

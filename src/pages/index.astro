@@ -24,10 +24,11 @@
  *
  * The movements, in scroll order:
  *
- *   ONE   `InstrumentStory`  the whole chain in five states, carried by the
- *                            instrument. A complete argument in DOM order with
- *                            no scene, which is what the reduced-motion,
- *                            no-WebGL and no-JavaScript paths get.
+ *   ONE   `FilmsSection`     six short films of reward-lens at work, from the
+ *                            first audit of a grader to a fix gated in CI. It
+ *                            sits outside `.home` because the films need more
+ *                            width than the text grid allows. Without
+ *                            JavaScript it is a plain list of the six.
  *   TWO   `ProofBench`       three real mechanisms, each ending at the route
  *                            that shows the whole thing.
  *   THREE `TrustStrip`,      why a reading can be believed, what has not been
@@ -36,7 +37,7 @@
  */
 import Base from "@layouts/Base.astro";
 import LabHero from "@components/home/lab-hero.astro";
-import InstrumentStory from "@components/home/story/instrument-story.astro";
+import FilmsSection from "@components/home/films/films-section.astro";
 import ProofBench from "@components/home/proof/proof-bench.astro";
 import TrustStrip from "@components/home/boundary/trust-strip.astro";
 import BoundaryMap from "@components/home/boundary/boundary-map.astro";
@@ -50,19 +51,15 @@ const home = copy.home as Record<string, any>;
   <!-- §1 · the claim. The pocket laboratory. -->
   <LabHero />
 
+  {/*
+    MOVEMENT ONE: six short films, scrolled through one at a time.
+
+    This replaced the five-state story ("Follow the signal"), which is still a
+    component under home/story for the scene lab.
+  */}
+  <FilmsSection />
+
   <div class="home">
-    {/*
-      MOVEMENT ONE: the whole chain, carried by the instrument.
-
-      Five states in scroll order: what scored the rollout, what the optimizer
-      actually saw, where the update came from, what the policy became, and what
-      can be seen while the run is still changeable. The visual slot is empty
-      until the live scene lands; the story is a complete argument in DOM order
-      without it, which is the property that has to hold for the reduced-motion,
-      no-WebGL and no-JavaScript paths anyway.
-    */}
-    <InstrumentStory />
-
     {/*
       MOVEMENT TWO: three real mechanisms, each with room to teach one idea.
       Not a feature grid. Each ends at the route that shows the whole thing.
