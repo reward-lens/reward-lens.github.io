@@ -1,0 +1,123 @@
+/* The films' stage, inside the reel's shadow root.
+
+   The films are drawn on a fixed dark screen whatever the site's theme, the way a video would be,
+   so every colour here belongs to the films and none of it is a site token. The shadow root keeps
+   the site's element styles off the films and keeps these off the site. */
+
+:host {
+  all: initial;
+  display: block;
+  position: relative;
+  color-scheme: dark;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ground: #080b0a;
+  --surface-0: #0c100f;
+  --surface-1: #121615;
+  --surface-2: #1d2220;
+  --surface-3: #292e2c;
+  --surface-4: #363c3a;
+  --line: #282d2b;
+  --line-strong: #414845;
+  --line-control: #585f5d;
+  --ink: #e2e7e5;
+  --ink-2: #a3a9a7;
+  --ink-3: #7f8582;
+  --teal: #49d9b9;
+  --blue: #4baeed;
+  --sky: #7cc1e9;
+  --cyan: #6bcae1;
+  --amber: #e0b861;
+  --red: #ed7761;
+  --violet: #d090e3;
+  --beam: #fcfaf4;
+  --shadow-overlay: 0 22px 60px -24px rgba(0, 0, 0, 0.96);
+  font: 400 16px/1.55 var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  -webkit-user-select: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ---------------------------------------------------------------- the reel */
+
+.reel { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--ground); }
+.frame {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: hidden; border-radius: inherit; background: var(--ground);
+  transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform, opacity;
+}
+.frame.off { visibility: hidden; }
+
+/* ---------------------------------------------------------------- one screen */
+
+.screen {
+  position: absolute; left: 0; top: 0; width: 1440px; height: 840px;
+  transform-origin: 0 0; transform: scale(var(--k, 1));
+  pointer-events: none; contain: layout paint; overflow: hidden;
+}
+.cam { position: absolute; left: 0; top: 0; width: 1440px; height: 840px; transform-origin: 0 0; }
+.scene { position: absolute; inset: 0; }
+.overlay { position: absolute; inset: 0; z-index: 6; }
+.overlay > .ov { position: absolute; inset: 0; }
+.overlay svg.leaders { position: absolute; left: 0; top: 0; width: 1440px; height: 840px; overflow: visible; }
+
+/* ---------------------------------------------------------------- captions, leaders, keys, lapse, pointer */
+
+.cap {
+  position: absolute; width: 340px; padding: 13px 16px 14px;
+  background: rgba(14, 18, 17, 0.94);
+  border: 1px solid var(--line-strong); border-radius: 6px;
+  box-shadow: var(--shadow-overlay);
+  opacity: 0; visibility: hidden;
+}
+.cap .cb { font: 400 17.5px/1.45 var(--font-sans); color: var(--ink); letter-spacing: -0.003em; }
+.cap .cb b { font-weight: 600; }
+.cap .cb code { font: 400 15.5px/1 var(--font-mono); color: var(--beam); background: var(--surface-3); padding: 2px 5px; border-radius: 3px; }
+.cap .cb s { color: var(--red); text-decoration-thickness: 1.5px; }
+.cap .cb .to { color: var(--teal); }
+.cap .cb .n { font-family: var(--font-mono); font-size: 16px; }
+.leader { fill: none; stroke: var(--teal); stroke-width: 1.4; opacity: 0; }
+.leader.r { stroke: var(--red); }
+.leader.y { stroke: var(--amber); }
+.leader.b { stroke: var(--sky); }
+.leader-dot { fill: var(--ground); stroke: var(--teal); stroke-width: 2; opacity: 0; }
+.leader-dot.r { stroke: var(--red); }
+.leader-dot.y { stroke: var(--amber); }
+.leader-dot.b { stroke: var(--sky); }
+
+.keys {
+  position: absolute; left: 50%; bottom: 26px; display: flex; align-items: center; gap: 6px;
+  padding: 8px 10px; border-radius: 12px; background: rgba(16, 20, 19, 0.92); border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-overlay); opacity: 0; visibility: hidden;
+}
+.keys kbd {
+  min-width: 34px; height: 32px; padding: 0 10px; display: inline-grid; place-items: center;
+  font: 500 14px/1 var(--font-mono); color: var(--ink);
+  background: linear-gradient(#2a302e, #1f2422); border: 1px solid #4a514e; border-bottom-width: 3px; border-radius: 7px;
+}
+.keys .plus { color: var(--ink-3); font: 400 14px/1 var(--font-mono); }
+
+.lapse {
+  position: absolute; display: flex; align-items: center; gap: 10px; padding: 9px 14px;
+  border-radius: 999px; background: rgba(16, 20, 19, .95); border: 1px solid var(--line-strong);
+  font: 500 13px/1 var(--font-mono); color: var(--ink-2); opacity: 0; visibility: hidden; box-shadow: var(--shadow-overlay);
+}
+.lapse svg { width: 16px; height: 16px; color: var(--ink-3); }
+.lapse .hand { stroke: var(--teal); transform-origin: 8px 8px; }
+
+.cursor { position: absolute; left: 0; top: 0; width: 22px; height: 26px; z-index: 50; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
+.cursor svg { position: absolute; left: 0; top: 0; }
+.cursor .click { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--teal); opacity: 0; }
+
+/* On a small stage the captions would be too small to read: the narration runs under it instead. */
+:host([data-small]) .reel .cap,
+:host([data-small]) .reel .leaders { display: none; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .caret.blink { animation: none; }
+}

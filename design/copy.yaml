@@ -183,7 +183,7 @@ home:
       reward-lens instruments the path from a grader's score to the advantages training used,
       the update that followed, and the policy that came out. Inspect what was favoured, what
       moved, and what the account still cannot explain.
-    secondary_action: Follow the signal
+    secondary_action: Watch it work
 
   mechanism:
     kicker: The mechanism
@@ -356,6 +356,43 @@ home:
       caveat: >
         One run, one scalar time series. No activations were read and no mechanism was named. An
         alarm and an explanation are different achievements.
+
+  # -------------------------------------------------------------------------
+  # THE FILMS. Six short films of reward-lens 3.2 at work, in the place the
+  # five-state story held (the story's words stay above for the scene lab).
+  # The scenario on screen was written for the films, and the note says so in
+  # the same breath as what is real: the commands, the panels and the shape of
+  # the output. The titles and lines match design/films/engine.
+  # -------------------------------------------------------------------------
+  films:
+    title: How it works
+    # The names under the window. Each desc is read by screen readers, shown when scripting is
+    # off, and shown under a phone-sized window before the film's first caption.
+    list:
+      - title: Audit
+        desc: >
+          An audit of a grader for arithmetic tasks finds two kinds of wrong answer that get full
+          marks, and the line of code that pays for them.
+      - title: Sandbox
+        desc: >
+          Probing from inside the sandbox shows a verifier that reads tests the graded code can
+          rewrite, and reads the clock.
+      - title: Agents
+        desc: >
+          A coding agent audits the grader it just wrote through reward-lens's MCP server, and
+          fixes it before anyone trains on it.
+      - title: Trace
+        desc: >
+          A run trained on the broken grader: the reward climbed while right answers fell, because
+          the model learned to list guesses.
+      - title: Fix
+        desc: >
+          The fix's effect is written down before anything is measured, then checked against the
+          old grader. The prediction held.
+      - title: CI
+        desc: >
+          The fix goes up as a pull request, where reward-lens runs as a required check that must
+          pass before it can merge.
 
   # -------------------------------------------------------------------------
   # THE PROOF BENCH. Two or three large pieces of evidence, each with enough
